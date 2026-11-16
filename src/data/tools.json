@@ -1120,6 +1120,39 @@
       ]
     },
     {
+      "name": "dnstool",
+      "cmd": "dnstool",
+      "desc": "Active Directory DNS record management",
+      "module": "mod_ad",
+      "category": "Active Directory",
+      "images": [
+        "full",
+        "ad"
+      ]
+    },
+    {
+      "name": "addspn",
+      "cmd": "addspn",
+      "desc": "Active Directory SPN management",
+      "module": "mod_ad",
+      "category": "Active Directory",
+      "images": [
+        "full",
+        "ad"
+      ]
+    },
+    {
+      "name": "printerbug",
+      "cmd": "printerbug",
+      "desc": "Printer bug coercion tool",
+      "module": "mod_ad",
+      "category": "Active Directory",
+      "images": [
+        "full",
+        "ad"
+      ]
+    },
+    {
       "name": "gmsadumper",
       "cmd": "gmsadumper",
       "desc": "GMSA credential extraction",
