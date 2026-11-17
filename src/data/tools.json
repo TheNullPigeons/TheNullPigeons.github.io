@@ -3337,6 +3337,16 @@
       ]
     },
     {
+      "name": "bkcrack",
+      "cmd": "bkcrack",
+      "desc": "Known-plaintext attack against legacy ZIP encryption",
+      "module": "mod_crypto",
+      "category": "Crypto",
+      "images": [
+        "full"
+      ]
+    },
+    {
       "name": "RsaCtfTool",
       "cmd": "RsaCtfTool",
       "desc": "RSA attack automation",
