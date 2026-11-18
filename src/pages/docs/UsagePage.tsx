@@ -143,6 +143,10 @@ nihil image list
 nihil update
 nihil update web
 nihil upgrade --all --pull
+# Upgrade stopped containers only
+nihil upgrade --stopped
+# Pull their images first
+nihil upgrade --stopped --pull
 nihil upgrade my-pentest --privileged --network host -W --start
 nihil uninstall 2-10,12-14
 nihil uninstall full:dev-a1b2c3d4e5f6
@@ -150,6 +154,14 @@ nihil uninstall --unused`}
             </pre>
             <p className="text-slate-300">
               <code>nihil upgrade --network NAME</code> accepts <code>host</code>, <code>docker</code>, <code>nat</code>, <code>disabled</code>, or the name of an existing Docker network.
+            </p>
+            <p className="text-slate-400 text-sm">
+              <code>nihil upgrade --stopped</code> (or <code>nihil upgrade -s</code>) selects all stopped
+              containers without a selection prompt, including containers in the exited or created state.
+              Combine it with <code>--pull</code> to fetch images first, or <code>--force</code> to recreate
+              containers already using the current image. It cannot be combined with names or <code>--all</code>.
+              Upgrade output shows detailed steps for containers being recreated.
+              With <code>--pull</code>, each shared target image is pulled once per command.
             </p>
             <Callout variant="note" title="Container state after upgrade">
               <code>nihil upgrade</code>, including <code>--all</code>, preserves each container's running or stopped state. Stopped containers may start temporarily to restore saved files, then stop again. Use <code>--start</code> with one container to leave it running and open a shell.
