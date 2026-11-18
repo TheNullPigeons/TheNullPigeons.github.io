@@ -86,6 +86,16 @@ export const ServicePage: React.FC = () => {
               BloodHound CE: <code>admin</code> / <code>fly2own</code> for a new installation.
               Neo4j: <code>neo4j</code> / <code>fly2own</code>.
             </Callout>
+            <p className="text-slate-400 text-sm">
+              The default output shows startup progress, the UI URL, and the initial
+              password when the admin account is initialized, including a configured fixed password. After the password is displayed, all further logs are hidden in the default mode.
+              Neo4j startup waits for its Bolt port and reports a startup failure or timeout explicitly.
+              The wrapper sets <code>BHE_DEFAULT_ADMIN_PASSWORD</code> to <code>fly2own</code> and
+              <code>BHE_DEFAULT_ADMIN_EXPIRE_NOW</code> to <code>false</code> by default.
+              Export either variable to override it before starting BloodHound. Existing accounts keep their current password.
+              Run <code>bloodhound-ce --verbose</code> for complete logs, or{' '}
+              <code>bloodhound-ce --help</code> for available arguments.
+            </p>
           </section>
 
           <section id="scope" className="space-y-4">
