@@ -83,8 +83,8 @@ export const ServicePage: React.FC = () => {
               <code>bloodhound-ce</code> -dependencies start automatically.
             </p>
             <Callout variant="note" title="Default credentials">
-              BloodHound CE: <code>admin</code> / shown in the terminal on first run.
-              Neo4j: <code>neo4j</code> / <code>fly2own1</code>.
+              BloodHound CE: <code>admin</code> / <code>fly2own</code> for a new installation.
+              Neo4j: <code>neo4j</code> / <code>fly2own</code>.
             </Callout>
           </section>
 

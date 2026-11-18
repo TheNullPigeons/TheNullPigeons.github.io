@@ -306,7 +306,7 @@ nihil tools defender --category defender`}
                 </p>
                 <Callout variant="note" title="Default credentials">
                   BloodHound CE: <code>admin</code> / shown in the terminal on first run.
-                  Neo4j: <code>neo4j</code> / <code>fly2own1</code>.
+                  Neo4j: <code>neo4j</code> / <code>fly2own</code>.
                 </Callout>
               </section>
 
