@@ -262,9 +262,9 @@
       ]
     },
     {
-      "name": "ldapdomaindump",
-      "cmd": "ldapdomaindump",
-      "desc": "LDAP domain information dumper",
+      "name": "ldapdomaindump-ng",
+      "cmd": "ldapdomaindump-ng",
+      "desc": "LDAP domain information dumper with Kerberos, pass-the-hash and channel binding support",
       "module": "mod_ad",
       "category": "Active Directory",
       "images": [

@@ -283,7 +283,7 @@ nihil tools defender --category defender`}
                 <h3 className="text-lg font-medium text-white">Key tools by category</h3>
                 <div className="space-y-4">
                   {[
-                    { cat: 'Enum/Recon', tools: 'bloodhound, bloodhound-ce, bloodhound-import, netexec, ldapdomaindump, enum4linux-ng, windapsearch, ADcheck' },
+                    { cat: 'Enum/Recon', tools: 'bloodhound, bloodhound-ce, bloodhound-import, netexec, ldapdomaindump-ng, enum4linux-ng, windapsearch, ADcheck' },
                     { cat: 'Exploitation', tools: 'impacket, certipy, bloodyAD, coercer, pywhisker, PetitPotam, CoercedPotato, noPac, tombstone' },
                     { cat: 'Credential', tools: 'lsassy, donpapi, pypykatz, hashcat, john, masky' },
                     { cat: 'Relay/Coercion', tools: 'responder, mitm6, krbrelayx, ShadowCoerce, DFSCoerce' },
