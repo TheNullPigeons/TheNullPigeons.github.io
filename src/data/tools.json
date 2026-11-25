@@ -262,6 +262,17 @@
       ]
     },
     {
+      "name": "wsuks",
+      "cmd": "wsuks",
+      "desc": "Automate WSUS machine-in-the-middle attacks",
+      "module": "mod_ad",
+      "category": "Active Directory",
+      "images": [
+        "full",
+        "ad"
+      ]
+    },
+    {
       "name": "ldapdomaindump-ng",
       "cmd": "ldapdomaindump-ng",
       "desc": "LDAP domain information dumper with Kerberos, pass-the-hash and channel binding support",
