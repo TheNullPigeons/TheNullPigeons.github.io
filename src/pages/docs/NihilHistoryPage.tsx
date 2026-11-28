@@ -121,8 +121,10 @@ nhi access matrix`}
             <p className="text-slate-400 text-sm">
               Interactive interface built with Textual for browsing and editing engagement data.
               It opens below your command by default. Use <code>--full</code> for fullscreen mode.
-              Switching tabs clears the current search filter. Press <code>?</code> for shortcuts grouped by context;
-              the help window scrolls on short terminals. Press <code>Esc</code> to close help or cancel a form.
+              The search filter stays active after editing a row, setting it as active with <code>s</code>,
+              or refreshing the list. Switching tabs clears it.
+              Press <code>?</code> for shortcuts grouped by context. The help window scrolls on short terminals.
+              Press <code>Esc</code> to close help or cancel a form.
             </p>
             <figure className="space-y-2">
               <a href="/assets/docs/nihil-history-credentials.png" target="_blank" rel="noreferrer" className="block overflow-hidden border border-slate-700 hover:border-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" aria-label="Open the Credentials screenshot at full size">
