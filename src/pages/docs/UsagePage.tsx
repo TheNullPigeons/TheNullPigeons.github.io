@@ -177,7 +177,9 @@ nihil uninstall --unused`}
             <Callout variant="warning" title="Removing containers and their data">
               <code>nihil remove &lt;name&gt;</code> deletes the container but keeps its <code>/workspace</code> on the
               host. Add <code>--wipe</code> to also delete that workspace directory permanently (it asks for
-              confirmation unless <code>--force</code> is set).
+              confirmation unless <code>--force</code> is set). Only the workspace nihil created in
+              <code>~/.nihil/workspaces/&lt;name&gt;</code> can be wiped: a folder mounted with <code>--workspace</code> or
+              <code>--workspace-here</code> is yours and is never deleted.
             </Callout>
           </section>
 
@@ -342,7 +344,7 @@ nihil image channel main`}
                     ['nihil exec', 'Open shell or run one command; -e to set env vars'],
                     ['nihil stop', 'Stop running container'],
                     ['nihil restart', 'Restart container(s); use --no-shell to skip shell access'],
-                    ['nihil remove', 'Delete container(s); --wipe also erases /workspace'],
+                    ['nihil remove', 'Delete container(s); --wipe also erases ~/.nihil/workspaces/<name>'],
                     ['nihil install', 'Pull image variant'],
                     ['nihil image list', 'List remote/local image variants'],
                     ['nihil image build', 'Build and publish image variants with GitHub Actions'],
