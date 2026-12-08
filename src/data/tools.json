@@ -3228,6 +3228,18 @@
       ]
     },
     {
+      "name": "aliasr",
+      "cmd": "aliasr",
+      "desc": "TUI launcher for pentest command cheatsheets",
+      "module": "mod_misc",
+      "category": "Misc",
+      "images": [
+        "full",
+        "ad",
+        "web"
+      ]
+    },
+    {
       "name": "ghidra",
       "cmd": "ghidra",
       "desc": "Reverse engineering suite",
