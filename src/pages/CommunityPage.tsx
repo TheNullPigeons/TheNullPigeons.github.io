@@ -62,24 +62,25 @@ const philosophy = [
   },
 ];
 
-// What the MIT licence allows, shown as a customs declaration.
+// What the GPL-3.0-or-later licence allows, shown as a customs declaration.
 const declaration = [
   { label: 'Personal use, labs and CTFs', allowed: true },
   { label: 'Professional engagements', allowed: true },
   { label: 'Commercial use, inside your company or for clients', allowed: true },
-  { label: 'Modify, fork and redistribute', allowed: true },
+  { label: 'Modify, fork and redistribute, under the GPL with source', allowed: true },
+  { label: 'Closed-source redistribution', allowed: false },
   { label: 'Licence fee, seat count or key', allowed: false },
   { label: 'Telemetry or account', allowed: false },
 ];
 
 // Keep in sync with the licence file of each repository.
 const parcels = [
-  { name: 'nihil', licence: 'MIT' },
-  { name: 'nihil-images', licence: 'MIT' },
-  { name: 'nihil-history', licence: 'MIT' },
-  { name: 'nihil-resources', licence: 'MIT' },
-  { name: 'nihil-mcp', licence: 'MIT' },
-  { name: 'nihil-ntp', licence: 'MIT' },
+  { name: 'nihil', licence: 'GPL-3.0' },
+  { name: 'nihil-images', licence: 'GPL-3.0' },
+  { name: 'nihil-history', licence: 'GPL-3.0' },
+  { name: 'nihil-resources', licence: 'GPL-3.0' },
+  { name: 'nihil-mcp', licence: 'GPL-3.0' },
+  { name: 'nihil-ntp', licence: 'GPL-3.0' },
 ];
 
 async function fetchGitHubAvatar(username: string): Promise<string | null> {
@@ -272,8 +273,9 @@ export const CommunityPage: React.FC = () => {
             <span className="stencil logo-blue-text">Nothing hidden.</span>
           </h2>
           <p className="text-slate-400 leading-relaxed max-w-md">
-            The Nihil CLI and the images are released under the MIT licence. Use them for your own lab, on paid
-            engagements or inside your company. The only condition is to keep the copyright notice.
+            The Nihil CLI and the images are released under the GPL-3.0-or-later licence. Use them for your own lab,
+            on paid engagements or inside your company. If you redistribute them, modified or not, keep them under
+            the GPL and share the source.
           </p>
           <p className="text-slate-400 leading-relaxed max-w-md">
             Everything is built in public on GitHub: issues, pull requests and the image build pipeline.
