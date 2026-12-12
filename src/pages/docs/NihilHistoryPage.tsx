@@ -200,7 +200,7 @@ nhit -h          # Interface launch options`}
                     ['s', 'Set selected item as active (exports to env)'],
                     ['L', 'Create access link (cred → host)'],
                     ['v', 'Select a range in Credentials or Hosts; move with j/k or arrows, then d to delete after confirmation'],
-                    ['/', 'Filter the active table; Enter or Tab keeps the filter and returns to the results, Esc clears it'],
+                    ['/', 'Fuzzy-filter the active table (for example, "adm north" matches administrator in NORTH); Enter or Tab keeps the filter, Esc clears it'],
                     ['↑ / ↓ or j / k', 'Move between rows'],
                     ['g / G', 'Jump to top / bottom'],
                     ['?', 'Open keyboard shortcuts grouped by context; scroll with ↑ / ↓ or j / k, g / G jumps to the beginning / end, Esc closes it'],

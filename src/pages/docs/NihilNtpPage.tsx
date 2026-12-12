@@ -53,10 +53,14 @@ nihil-ntp --clock 10.10.10.10`}
               shared with the host, so stepping it affects the host too. If the step does not actually take effect,
               nihil-ntp falls back to faketime.
             </Callout>
-            <Callout variant="warning" title="Disable it for time-sensitive applications">
-              If <code>nihil-ntp</code> remains enabled, applications that depend on the real wall clock can malfunction.
-              GUI applications such as Firefox may fail to start or remain frozen after the command is launched. Run{' '}
-              <code>nihil-ntp disable</code> before using them, then re-enable synchronization when you return to Kerberos work.
+            <Callout variant="warning" title="If an application misbehaves, disable it">
+              Applications freezing or failing to start while <code>nihil-ntp</code> is enabled should now be fixed. If
+              you still notice something like this, run <code>nihil-ntp disable</code>, re-enable it when you return to
+              Kerberos work, and let us know on{' '}
+              <a href="https://github.com/TheNullPigeons/nihil-ntp/issues" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline">
+                GitHub
+              </a>{' '}
+              so we can fix it.
             </Callout>
           </section>
 
