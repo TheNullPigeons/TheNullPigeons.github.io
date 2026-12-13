@@ -2067,6 +2067,20 @@
       ]
     },
     {
+      "name": "redis-cli",
+      "cmd": "redis-cli",
+      "desc": "Redis command-line client",
+      "module": "mod_network",
+      "category": "Network",
+      "images": [
+        "full",
+        "ad",
+        "web",
+        "defender",
+        "mobile"
+      ]
+    },
+    {
       "name": "wireshark-cli",
       "cmd": "tshark",
       "desc": "Network protocol analyzer (CLI)",
