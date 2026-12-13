@@ -75,6 +75,12 @@ nihil stop my-pentest`}
             <Callout variant="tip" title="Most useful flags">
               <code>--image</code>, <code>--workspace</code>, <code>--workspace-here</code>, <code>--network</code>, <code>--privileged</code>, <code>--vpn</code>, <code>--vpn-user</code>, <code>--env</code>, <code>--tmux</code>, <code>--zellij</code>.
             </Callout>
+            <Callout variant="note" title="Burp certificate setup">
+              On first startup, Burp CA generation and browser certificate import run in the background so
+              they do not delay shell access. Progress and failures are recorded in <code>/var/log/nihil/burp-ca.log</code>.
+              Wait for the import to complete before opening Firefox or Chromium; a browser already running
+              during import may need restarting to pick up the certificate.
+            </Callout>
             <Callout variant="note" title="Interactive and automated execution">
               Without a command, <code>nihil exec my-pentest</code> opens your configured shell (zsh, bash, tmux or zellij),
               reattaching to the existing tmux or zellij session. <code>nihil exec</code> allocates a terminal for an interactive shell and automatically runs without one in scripts, CI, and headless agents. Quoted arguments and <code>bash -c</code> scripts are passed unchanged to the container.
