@@ -1835,6 +1835,17 @@
       ]
     },
     {
+      "name": "sstimap",
+      "cmd": "sstimap",
+      "desc": "Server-Side Template Injection detection and exploitation",
+      "module": "mod_web",
+      "category": "Web",
+      "images": [
+        "full",
+        "web"
+      ]
+    },
+    {
       "name": "nosqlmap",
       "cmd": "nosqlmap",
       "desc": "NoSQL injection exploitation",
