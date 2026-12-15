@@ -301,7 +301,7 @@ nihil start no-wayland --disable-wayland`}
             <h2 className="text-xl font-semibold text-white">Firefox extensions</h2>
             <p className="text-slate-400 text-sm">
               The full, AD, and web images include FoxyProxy, Cookie-Editor, Wappalyzer,
-              Multi-Account Containers, and User-Agent Switcher. FoxyProxy has a Burp Suite
+              Multi-Account Containers, User-Agent Switcher, and PwnFox. FoxyProxy has a Burp Suite
               proxy preset for <code>127.0.0.1:8080</code>, with proxying disabled by default.
               Select that preset in FoxyProxy when you want to send traffic through Burp.
               Disabling proxying keeps all extensions installed.
