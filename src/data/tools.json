@@ -3265,6 +3265,18 @@
       ]
     },
     {
+      "name": "pyclishot",
+      "cmd": "pyclishot",
+      "desc": "PNG screenshots of terminal command output",
+      "module": "mod_misc",
+      "category": "Misc",
+      "images": [
+        "full",
+        "ad",
+        "web"
+      ]
+    },
+    {
       "name": "ghidra",
       "cmd": "ghidra",
       "desc": "Reverse engineering suite",
