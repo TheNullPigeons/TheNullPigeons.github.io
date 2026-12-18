@@ -16,7 +16,7 @@ export const ResourcesPage: React.FC = () => {
         <p className="text-slate-400 text-sm md:text-base max-w-2xl">
           A versioned, shared catalog of offensive resources mounted read-only
           into every nihil container. Scripts, payloads, agent binaries, and
-          curated wordlists -- all reviewable and opt-in.
+          curated wordlists, all declared in a reviewable catalog.
         </p>
       </header>
 
@@ -107,13 +107,15 @@ nihil resources install --force   # re-clone after confirmation`}
                 resources marked <code>enabled = true</code> in{' '}
                 <code className="text-amber-300">catalog/resources.toml</code>.
                 Use <code className="text-amber-300">--profile</code> to limit to the resources
-                relevant to a specific image variant.
+                relevant to a specific image variant, and <code className="text-amber-300">--verbose</code> to see the
+                per-resource output instead of a summary.
               </p>
               <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
 {`nihil resources sync                       # all enabled resources
 nihil resources sync --profile ad          # AD/internal only
 nihil resources sync --profile web         # web resources only
-nihil resources sync --profile ctf         # CTF helper resources`}
+nihil resources sync --profile ctf         # CTF helper resources
+nihil resources sync --verbose             # full per-resource output`}
               </pre>
             </div>
 
@@ -170,9 +172,10 @@ enabled  = true`}
                 </tbody>
               </table>
             </div>
-            <Callout variant="note" title="No resource is enabled by default">
-              Every entry ships disabled. Enable only what your team has reviewed. Prefer pinning
-              a <code>sha256</code> on <code>url</code> entries before enabling them in production.
+            <Callout variant="note" title="Enabled entries">
+              Only entries with <code>enabled = true</code> are synced, and most catalog entries
+              ship enabled. Set <code>enabled = false</code> on the ones you do not want. Entries
+              without a <code>sha256</code> are not pinned: review them before relying on them.
             </Callout>
           </section>
 
@@ -211,17 +214,13 @@ enabled  = true`}
             <h2 className="text-xl font-semibold text-white">Repository layout</h2>
             <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
 {`nihil-resources/
-├── setup/              # shell/editor defaults applied at container start
-│   ├── zsh/
-│   ├── nvim/
-│   └── tmux/
 ├── active-directory/   # PowerShell scripts, relay, coerce, bloodhound helpers
 ├── linux/              # enum, privesc, pivot, transfer helpers
 ├── windows/            # portable Windows operator files and binaries
 ├── web/                # webshells, payloads, templates, GraphQL helpers
 ├── wordlists/          # small curated lists only -- not SecLists mirrors
 ├── cheatsheets/        # operator notes and quick references
-├── bin/                # tiny wrappers added to PATH inside containers
+├── bin/                # small portable binaries to transfer (not in PATH)
 ├── catalog/
 │   ├── resources.toml  # resource declarations (kind, url, enabled, sha256)
 │   └── profiles.toml   # profile -> category mappings
@@ -236,7 +235,9 @@ enabled  = true`}
             <p className="text-slate-400 text-sm">
               nihil mounts the local clone at{' '}
               <code className="text-amber-300">/opt/resources</code> inside every container,
-              read-only. The mount is skipped silently if the clone does not exist yet.
+              read-only. The mount is skipped silently if the clone does not exist yet. Pass{' '}
+              <code className="text-amber-300">--no-nihil-resources</code> to <code className="text-amber-300">nihil start</code> to skip it for one
+              container.
             </p>
             <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
 {`# Inside a running container
