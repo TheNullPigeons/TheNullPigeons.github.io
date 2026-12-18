@@ -114,7 +114,7 @@ nihil resources install --force   # re-clone after confirmation`}
 {`nihil resources sync                       # all enabled resources
 nihil resources sync --profile ad          # AD/internal only
 nihil resources sync --profile web         # web resources only
-nihil resources sync --profile ctf         # CTF helper resources
+nihil resources sync --profile defender    # defender image resources
 nihil resources sync --verbose             # full per-resource output`}
               </pre>
             </div>

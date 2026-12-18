@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import resourcesData from '../../data/resources.json';
 
-type Profile = 'full' | 'ad' | 'web' | 'ctf';
+type Profile = 'full' | 'ad' | 'web' | 'defender' | 'mobile';
 type Category = 'active-directory' | 'linux' | 'windows' | 'web';
 type Kind = 'url' | 'release_asset' | 'submodule';
 
@@ -28,7 +28,8 @@ const PROFILE_COLORS: Record<Profile, string> = {
   full: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
   ad:   'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
   web:  'bg-purple-500/15 text-purple-300 border-purple-500/30',
-  ctf:  'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  defender: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  mobile:   'bg-pink-500/15 text-pink-300 border-pink-500/30',
 };
 
 const CATEGORY_COLORS: Record<Category, string> = {
@@ -92,7 +93,7 @@ export const ResourcesCatalogPage: React.FC = () => {
         />
 
         <div className="flex flex-wrap gap-2">
-          {(['full','ad','web','ctf'] as Profile[]).map((p) => (
+          {(['full','ad','web','defender','mobile'] as Profile[]).map((p) => (
             <button
               key={p}
               onClick={() => setActiveProfile(activeProfile === p ? null : p)}

@@ -1,8 +1,8 @@
 {
   "source": {
     "repo": "nihil-resources",
-    "sha": "34cbd17",
-    "date": "2026-09-11"
+    "sha": "46b929d",
+    "date": "2026-12-18"
   },
   "profiles": {
     "full": {
@@ -41,12 +41,19 @@
         "bin"
       ]
     },
-    "ctf": {
-      "description": "CTF image: lightweight multi-discipline helper resources.",
+    "defender": {
+      "description": "Defender image: blue team, forensics and DFIR support resources.",
       "categories": [
         "setup",
-        "linux",
-        "web",
+        "wordlists",
+        "cheatsheets",
+        "bin"
+      ]
+    },
+    "mobile": {
+      "description": "Mobile image: Android and iOS application testing support resources.",
+      "categories": [
+        "setup",
         "wordlists",
         "cheatsheets",
         "bin"
@@ -73,8 +80,7 @@
       "name": "Linux Smart Enumeration",
       "category": "linux",
       "profiles": [
-        "full",
-        "ctf"
+        "full"
       ],
       "target": "linux/enum/lse.sh",
       "kind": "url",
@@ -87,8 +93,7 @@
       "name": "linPEAS",
       "category": "linux",
       "profiles": [
-        "full",
-        "ctf"
+        "full"
       ],
       "target": "linux/privesc/linpeas.sh",
       "kind": "url",
@@ -102,8 +107,7 @@
       "category": "web",
       "profiles": [
         "full",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "web/webshells/p0wny-shell.php",
       "kind": "url",
@@ -230,8 +234,7 @@
       "profiles": [
         "full",
         "ad",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "linux/enum/LinEnum.sh",
       "kind": "url",
@@ -246,8 +249,7 @@
       "profiles": [
         "full",
         "ad",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "linux/privesc/deepce.sh",
       "kind": "url",
@@ -261,8 +263,7 @@
       "category": "linux",
       "profiles": [
         "full",
-        "ad",
-        "ctf"
+        "ad"
       ],
       "target": "linux/privesc/linikatz.sh",
       "kind": "url",
@@ -277,8 +278,7 @@
       "profiles": [
         "full",
         "ad",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "linux/enum/mimipenguin.py",
       "kind": "url",
@@ -293,8 +293,7 @@
       "profiles": [
         "full",
         "ad",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "linux/transfer/http-put-server.py",
       "kind": "url",
@@ -308,8 +307,7 @@
       "profiles": [
         "full",
         "ad",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "linux/enum/pspy64",
       "kind": "url",
@@ -324,8 +322,7 @@
       "profiles": [
         "full",
         "ad",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "linux/enum/pspy32",
       "kind": "url",
@@ -388,6 +385,20 @@
       "enabled": false,
       "notes": "ADCS enumeration tool. No official compiled release -compile from source (https://github.com/GhostPack/Certify) and place manually. Pairs with certipy on the Linux side.",
       "link": "https://github.com/GhostPack/Certify"
+    },
+    {
+      "id": "adcheck-gui-msi",
+      "name": "ADcheck GUI MSI",
+      "category": "windows",
+      "profiles": [
+        "full",
+        "ad"
+      ],
+      "target": "windows/audit/ADcheck-1.7.1-x64.msi",
+      "kind": "url",
+      "enabled": true,
+      "notes": "Windows GUI installer for ADcheck v1.7.1.",
+      "link": "https://github.com/CobblePot59/ADcheck"
     },
     {
       "id": "rubeus",
@@ -495,7 +506,8 @@
         "full",
         "ad",
         "web",
-        "ctf"
+        "defender",
+        "mobile"
       ],
       "target": "wordlists/fuzz.txt",
       "kind": "url",
@@ -509,8 +521,7 @@
       "category": "web",
       "profiles": [
         "full",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "web/webshells/php-reverse-shell.php",
       "kind": "url",
@@ -524,8 +535,7 @@
       "category": "web",
       "profiles": [
         "full",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "web/webshells/ASPX-Shell.aspx",
       "kind": "url",
@@ -539,8 +549,7 @@
       "category": "web",
       "profiles": [
         "full",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "web/webshells/cmdjsp.jsp",
       "kind": "url",
@@ -554,8 +563,7 @@
       "category": "web",
       "profiles": [
         "full",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "web/webshells/devilzShell.jsp",
       "kind": "url",
@@ -569,8 +577,7 @@
       "category": "web",
       "profiles": [
         "full",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "web/webshells/write_aspx_file.ashx",
       "kind": "url",
@@ -584,8 +591,7 @@
       "category": "linux",
       "profiles": [
         "full",
-        "ad",
-        "ctf"
+        "ad"
       ],
       "target": "linux/privesc/linPEAS/linpeas.sh",
       "kind": "release_asset",
@@ -636,8 +642,7 @@
       "name": "RustScan (Linux x86_64)",
       "category": "linux",
       "profiles": [
-        "full",
-        "ctf"
+        "full"
       ],
       "target": "linux/network/rustscan_linux_amd64.tar.gz.zip",
       "kind": "release_asset",
@@ -822,8 +827,7 @@
       "category": "web",
       "profiles": [
         "full",
-        "web",
-        "ctf"
+        "web"
       ],
       "target": "web/webshells/p0wny-shell",
       "kind": "submodule",
