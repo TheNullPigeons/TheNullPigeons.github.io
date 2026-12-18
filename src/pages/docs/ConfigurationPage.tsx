@@ -176,6 +176,7 @@ nihil config --edit`}
 
 container_defaults:
   privileged: false            # use Docker privileged mode for new containers
+  systemd: false               # run systemd as PID 1 in new containers (Docker 28+, cgroup v2)
 
 workspace:
   default_path: null           # absolute path used as default workspace (null = none)

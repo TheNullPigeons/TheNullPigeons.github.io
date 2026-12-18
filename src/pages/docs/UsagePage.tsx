@@ -89,6 +89,8 @@ nihil stop my-pentest`}
               Use <code>nihil start services-lab --image full --systemd</code> to create a container
               with systemd. Your configured shell opens normally; leaving it keeps the container running.
               Manage services inside it with <code>systemctl</code> and stop it with <code>nihil stop services-lab</code>.
+              Set <code>container_defaults.systemd: true</code> to make it the default for new containers, and pass{' '}
+              <code>--no-systemd</code> to skip it for one container. Existing containers keep their mode.
               This requires systemd already installed in the Nihil image, Linux Docker Engine 28+ and cgroup v2.
               Older Nihil images work without rebuilding: the CLI prepares their systemd startup files before starting the container.
               The option enables writable private cgroups and temporary filesystems without enabling privileged mode.
