@@ -14,8 +14,7 @@ export const McpPage: React.FC = () => {
         </h1>
         <p className="text-slate-400 text-sm md:text-base max-w-2xl">
           A Model Context Protocol server that lets an assistant such as Claude Code manage Nihil
-          containers and run tooling inside them, directly from natural-language requests. You ask
-          in plain language; the assistant calls the tools below for you.
+          containers and run tooling inside them, directly from natural-language requests.
         </p>
       </header>
 
@@ -82,8 +81,7 @@ claude mcp list`}
           <section id="usage" className="space-y-4">
             <h2 className="text-xl font-semibold text-white">Usage</h2>
             <p className="text-slate-400 text-sm">
-              Once registered, drive everything from natural language. The assistant picks the tools,
-              starts the container if needed and runs the commands inside it. Some typical requests:
+              Some typical requests:
             </p>
             <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
 {`# One-shot task
@@ -158,9 +156,8 @@ claude mcp list`}
             <p className="text-slate-400 text-sm">
               The assistant uses <code>exec_command</code> for independent commands that need no
               shared state. For multi-step work (set a target, then scan, then enumerate), it opens a
-              session so the working directory and exported variables carry across calls. You do not
-              type these calls; this is what the assistant chains behind a request like the second
-              example above:
+              session so the working directory and exported variables carry across calls. This is what
+              the assistant chains behind the second example above:
             </p>
             <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
 {`create_session("scan")                 -> session_id
