@@ -85,6 +85,19 @@ nihil stop my-pentest`}
               Without a command, <code>nihil exec my-pentest</code> opens your configured shell (zsh, bash, tmux or zellij),
               reattaching to the existing tmux or zellij session. <code>nihil exec</code> allocates a terminal for an interactive shell and automatically runs without one in scripts, CI, and headless agents. Quoted arguments and <code>bash -c</code> scripts are passed unchanged to the container.
             </Callout>
+            <Callout variant="note" title="Systemd as PID 1">
+              Use <code>nihil start services-lab --image full --systemd</code> to create a container
+              with systemd. Your configured shell opens normally; leaving it keeps the container running.
+              Manage services inside it with <code>systemctl</code> and stop it with <code>nihil stop services-lab</code>.
+              This requires systemd already installed in the Nihil image, Linux Docker Engine 28+ and cgroup v2.
+              Older Nihil images work without rebuilding: the CLI prepares their systemd startup files before starting the container.
+              The option enables writable private cgroups and temporary filesystems without enabling privileged mode.
+              Service sandboxing may require capabilities unavailable in standard containers; check
+              <code> journalctl -u SERVICE</code> when a service fails.
+              For the packaged PostgreSQL service, Nihil adapts startup in standard containers so the server
+              runs as <code>postgres</code> without adding capabilities or disabling the unit's sandbox settings.
+              It does not initialize or replace the database cluster.
+            </Callout>
             <Callout variant="note" title="VPN startup">
               <code>nihil start vpn-lab --vpn ~/vpn/client.ovpn --no-shell</code> starts the VPN without opening a shell.
               On an existing container, this connection stays active until it is stopped or the container is stopped.
@@ -158,6 +171,7 @@ nihil upgrade --stopped
 # Pull their images first
 nihil upgrade --stopped --pull
 nihil upgrade my-pentest --privileged --network host -W --start
+nihil upgrade my-pentest --systemd --start
 nihil uninstall 2-10,12-14
 nihil uninstall full:dev-a1b2c3d4e5f6
 nihil uninstall --unused`}
@@ -176,6 +190,11 @@ nihil uninstall --unused`}
             <Callout variant="note" title="Container state after upgrade">
               <code>nihil upgrade</code>, including <code>--all</code>, preserves each container's running or stopped state. Stopped containers may start temporarily to restore saved files, then stop again. Use <code>--start</code> with one container to leave it running and open a shell.
             </Callout>
+            <p className="text-slate-400 text-sm">
+              Enable systemd on an existing container with <code>nihil upgrade my-pentest --systemd</code>.
+              Later upgrades and restarts preserve this mode. The image does not need rebuilding if it already
+              contains systemd; validation happens before the existing container is removed.
+            </p>
             <Callout variant="note" title="Image status">
               <code>nihil image list</code> shows registry availability before an image is installed. <code>Update available</code> means a newer remote image can be pulled; <code>Updated</code> means your local image matches the registry.
               Stable upstream images tagged <code>:latest</code> are displayed as <code>:main</code>.
