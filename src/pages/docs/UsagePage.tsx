@@ -47,6 +47,7 @@ nihil start my-pentest
 nihil start web-pentest --workspace ~/projects/web
 nihil start vpn-lab --vpn ~/vpn/client.ovpn --network docker
 nihil start re --image full --tmux
+nihil start re --image full --zellij
 nihil start ad-lab --image ad --env TARGET=10.10.10.1 --env PROXY --log
 nihil start lab --script
 # Exec / inspect
@@ -72,10 +73,11 @@ nihil stop my-pentest`}
               or omit NAME to choose interactively. See <a href="/docs/configuration#presets" className="text-sky-400 hover:underline">configuration presets</a> to create and manage them.
             </p>
             <Callout variant="tip" title="Most useful flags">
-              <code>--image</code>, <code>--workspace</code>, <code>--workspace-here</code>, <code>--network</code>, <code>--privileged</code>, <code>--vpn</code>, <code>--vpn-user</code>, <code>--env</code>, <code>--tmux</code>.
+              <code>--image</code>, <code>--workspace</code>, <code>--workspace-here</code>, <code>--network</code>, <code>--privileged</code>, <code>--vpn</code>, <code>--vpn-user</code>, <code>--env</code>, <code>--tmux</code>, <code>--zellij</code>.
             </Callout>
             <Callout variant="note" title="Interactive and automated execution">
-              <code>nihil exec</code> allocates a terminal for an interactive shell and automatically runs without one in scripts, CI, and headless agents. Quoted arguments and <code>bash -c</code> scripts are passed unchanged to the container.
+              Without a command, <code>nihil exec my-pentest</code> opens your configured shell (zsh, bash, tmux or zellij),
+              reattaching to the existing tmux or zellij session. <code>nihil exec</code> allocates a terminal for an interactive shell and automatically runs without one in scripts, CI, and headless agents. Quoted arguments and <code>bash -c</code> scripts are passed unchanged to the container.
             </Callout>
             <Callout variant="note" title="VPN startup">
               <code>nihil start vpn-lab --vpn ~/vpn/client.ovpn --no-shell</code> starts the VPN without opening a shell.
@@ -98,7 +100,9 @@ nihil stop my-pentest`}
             <p className="text-slate-400 text-sm">
               Pass variables into a container with <code>--env</code> / <code>-e</code> (repeatable). With a value it
               sets the variable; without a value it forwards the one from your host environment. It works on
-              <code>start</code>, <code>exec</code> and <code>upgrade</code>.
+              <code>start</code>, <code>exec</code> and <code>upgrade</code>. The container recap shows these variables,
+              but masks the value of any whose name looks like a secret (<code>TOKEN</code>, <code>PASSWORD</code>,
+              <code>KEY</code>, <code>SECRET</code>...).
             </p>
             <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
 {`# Set and forward variables at creation

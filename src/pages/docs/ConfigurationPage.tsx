@@ -57,9 +57,10 @@ export const ConfigurationPage: React.FC = () => {
 │       ├── scripts/*.sh        # scripts selected with --script / --startup-script
 │       ├── zsh/                # zshrc, aliases, and history
 │       ├── nvim/init.vim       # Neovim configuration
-│       └── tmux/tmux.conf      # tmux configuration
+│       ├── tmux/tmux.conf      # tmux configuration
+│       └── zellij/             # zellij config.kdl, layouts/...
 ├── nihil-resources/            # shared catalog (nihil resources install)
-├── vpn/                        # .ovpn files used by --vpn
+├── vpn/                        # .ovpn / .conf files used by --vpn
 ├── workspaces/<name>/          # default /workspace of each container
 ├── image-sources/              # nihil-images clones (upstream and personal fork)
 ├── state/<name>/hosts.tar      # /etc/hosts kept across stop / start
@@ -98,7 +99,7 @@ export const ConfigurationPage: React.FC = () => {
                   </tr>
                   <tr className="border-b border-slate-800/40 align-top">
                     <td className="py-1.5 pr-3 text-amber-300 font-mono whitespace-nowrap">{'vpn/'}</td>
-                    <td className="py-1.5 pr-3 text-slate-400">Your .ovpn files. --vpn with no path uses client.ovpn, or the only .ovpn in this folder.</td>
+                    <td className="py-1.5 pr-3 text-slate-400">Your .ovpn (OpenVPN) and .conf (WireGuard) files. --vpn with no path uses client.ovpn, or the only config in this folder.</td>
                     <td className="py-1.5 text-slate-500">Your VPN configs are lost</td>
                   </tr>
                   <tr className="border-b border-slate-800/40 align-top">
@@ -140,6 +141,10 @@ export const ConfigurationPage: React.FC = () => {
               Your loot stays on disk until you delete the folder yourself.
             </Callout>
             <p className="text-slate-400 text-sm">
+              <code>~/.nihil</code> holds engagement data (workspaces, VPN profiles, <code>/etc/hosts</code> backups), so
+              nihil keeps it readable by you only (permissions 700).
+            </p>
+            <p className="text-slate-400 text-sm">
               If a command fails with a permission error, <code>~/.nihil</code> was probably created by root
               (for example by running nihil with sudo). <code>nihil doctor</code> detects it, and this fixes it:
             </p>
@@ -176,7 +181,7 @@ workspace:
   default_path: null           # absolute path used as default workspace (null = none)
 
 shell:
-  default_shell: zsh           # zsh | bash | tmux
+  default_shell: zsh           # zsh | bash | tmux | zellij
   logging:
     always_enable: false       # always record shell sessions with asciinema
     method: asciinema          # asciinema | script
@@ -322,6 +327,7 @@ nihil start no-wayland --disable-wayland`}
     │   └── init.vim            # Neovim config (copied to ~/.config/nvim/)
     ├── tmux/
     │   └── tmux.conf           # Merged into ~/.tmux.conf
+    ├── zellij/                 # Copied as-is to ~/.config/zellij/ (config.kdl, layouts/)
     └── load_user_setup.sh      # Runs once on first container start`}
             </pre>
             <div className="p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/20">

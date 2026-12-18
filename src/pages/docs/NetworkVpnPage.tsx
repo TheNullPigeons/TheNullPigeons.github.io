@@ -26,7 +26,7 @@ export const NetworkVpnPage: React.FC = () => {
                 '--network decides whether it shares your network (host) or gets its own (docker).',
                 'Default is host on Linux; it is what you want for most internal/LAN work.',
                 '--privileged lifts the sandbox for low-level tasks (USB/Wi-Fi, kernel, clock). Off by default.',
-                '--vpn routes the container through an OpenVPN profile (no --privileged needed).',
+                '--vpn routes the container through an OpenVPN (.ovpn) or WireGuard (.conf) profile (no --privileged needed).',
               ]}
             />
           </section>
@@ -153,16 +153,20 @@ nihil upgrade wifi --standard`}
           <section id="vpn" className="space-y-4">
             <h2 className="text-xl font-semibold text-white">VPN</h2>
             <p className="text-slate-400 text-sm">
-              <code>--vpn</code> starts the container with OpenVPN so its traffic goes through your engagement profile:
+              <code>--vpn</code> starts the container with a VPN so its traffic goes through your engagement profile:
+              OpenVPN for a <code>.ovpn</code> file, WireGuard for a <code>.conf</code> file. It is
               perfect for a Hack The Box / TryHackMe lab or a client VPN. Nihil wires up the tunnel for you (it adds the
               needed network capability and <code>/dev/net/tun</code>), so <strong>no <code>--privileged</code> is
               required</strong>.
             </p>
             <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
-{`# Point at an .ovpn file
+{`# OpenVPN: point at an .ovpn file
 nihil start vpn-lab --vpn ~/vpn/client.ovpn
 
-# No path: uses ~/.nihil/vpn/client.ovpn, or the only .ovpn in ~/.nihil/vpn
+# WireGuard: point at a .conf file
+nihil start vpn-lab --vpn ~/vpn/wg0.conf
+
+# No path: uses ~/.nihil/vpn/client.ovpn, or the only .ovpn / .conf in ~/.nihil/vpn
 nihil start vpn-lab --vpn
 
 # Disable the VPN even if a profile would enable it
@@ -176,16 +180,29 @@ nihil start vpn-lab --vpn ~/vpn/client.ovpn --vpn-user alice`}
               password without echoing it and hands both to OpenVPN. <code>--vpn-pass</code> sets the password on the
               command line instead, but it then shows up in your shell history and in <code>ps</code>, so prefer the
               prompt. Credentials are not saved: pass <code>--vpn-user</code> again each time the VPN starts.
+              These options only apply to OpenVPN; WireGuard authenticates with the keys in its <code>.conf</code>.
+            </p>
+            <p className="text-slate-400 text-sm">
+              WireGuard <code>DNS =</code> entries are applied by nihil itself: the container&apos;s
+              <code> /etc/resolv.conf</code> points at them while the tunnel is up and is restored when it goes down.
+              Full tunnels (<code>AllowedIPs = 0.0.0.0/0</code>) work on containers created with <code>--vpn</code>;
+              an older container needs <code>nihil upgrade</code> first.
+            </p>
+            <p className="text-slate-400 text-sm">
+              If the tunnel cannot start (wrong credentials, invalid profile), nihil says so right away and prints the end
+              of <code>/var/log/nihil/vpn.log</code>. It also warns when the same profile is already in use by another
+              running container, since most VPN servers allow one session per identity.
             </p>
             <Callout variant="warning" title="VPN can't run on host networking">
-              OpenVPN needs to rewrite the container&apos;s routes, which is impossible on the shared host network. If you
+              The VPN needs to rewrite the container&apos;s routes, which is impossible on the shared host network. If you
               don&apos;t pass <code>--network</code>, nihil switches to <code>docker</code> for you. If you explicitly ask
               for <code>--network host</code> together with <code>--vpn</code>, nihil stops and asks you to use
               <code> --network docker</code> (or drop <code>--network</code>).
             </Callout>
             <Callout variant="note" title="Where to put your profile">
-              Keep your <code>.ovpn</code> files in <code>~/.nihil/vpn/</code> so <code>--vpn</code> finds them without a
-              path. Inside the container the profile is mounted read-only at <code>/opt/nihil/vpn/client.ovpn</code>.
+              Keep your <code>.ovpn</code> and <code>.conf</code> files in <code>~/.nihil/vpn/</code> so <code>--vpn</code>
+              finds them without a path. Inside the container the profile is mounted read-only at
+              <code> /opt/nihil/vpn/client.ovpn</code> (OpenVPN) or <code>/opt/nihil/vpn/wg0.conf</code> (WireGuard).
             </Callout>
           </section>
 
