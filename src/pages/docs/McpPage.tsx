@@ -14,7 +14,8 @@ export const McpPage: React.FC = () => {
         </h1>
         <p className="text-slate-400 text-sm md:text-base max-w-2xl">
           A Model Context Protocol server that lets an assistant such as Claude Code manage Nihil
-          containers and run tooling inside them, directly from natural-language requests.
+          containers and run tooling inside them, directly from natural-language requests. You ask
+          in plain language; the assistant calls the tools below for you.
         </p>
       </header>
 
@@ -23,7 +24,8 @@ export const McpPage: React.FC = () => {
           <section id="tldr">
             <TldrBlock
               items={[
-                'Exposes container, execution and image tools to an MCP client over stdio.',
+                'Runs on your host, next to Docker, and is started by your MCP client over stdio. It is not installed inside the containers.',
+                'Exposes container, execution, image and Browser UI tools. You never call them yourself: the assistant does.',
                 'Only acts on Nihil containers (images from the nihil registry).',
                 'Persistent sessions keep working directory and exported variables across calls.',
                 'It runs commands an assistant chooses, so read the Security section before using it.',
@@ -69,17 +71,32 @@ claude mcp list`}
               Start a new client session after registering: the tools are discovered automatically
               over the stdio transport.
             </Callout>
+            <Callout variant="warning" title="Before the first run">
+              Containers started by the assistant use <code>network="host"</code> by default, so they
+              can reach your host loopback services and your LAN. Ask for a <code>bridge</code> network
+              when the task does not need host networking, and read the{' '}
+              <a href="#security" className="text-amber-400 hover:underline">Security</a> section.
+            </Callout>
           </section>
 
           <section id="usage" className="space-y-4">
             <h2 className="text-xl font-semibold text-white">Usage</h2>
             <p className="text-slate-400 text-sm">
-              Once registered, drive everything from natural language. The assistant selects the
-              right tools to provision a container and run the requested commands inside it.
+              Once registered, drive everything from natural language. The assistant picks the tools,
+              starts the container if needed and runs the commands inside it. Some typical requests:
             </p>
             <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
-{`"Start a nihil web container, mount ~/lab as workspace,
- then scan 10.10.10.1 with nmap"`}
+{`# One-shot task
+"Start a nihil web container named scan on a bridge network,
+ mount ~/lab as workspace, then scan 10.10.10.1 with nmap"
+
+# Multi-step work in the same shell
+"In scan, set TARGET to 10.10.10.1, run a full TCP scan,
+ then enumerate the web ports you find"
+
+# Visual check through the Browser UI
+"Take a screenshot of the desktop in desk and tell me
+ what the browser is showing"`}
             </pre>
           </section>
 
@@ -106,6 +123,9 @@ claude mcp list`}
                     ['exec_in_session', 'Execution', 'Run a command in a session, keeping cwd and env'],
                     ['list_sessions', 'Execution', 'List active sessions and their containers'],
                     ['close_session', 'Execution', 'Close a session and clean up its state'],
+                    ['browser_ui_screenshot', 'Browser UI', 'Capture a PNG of the container desktop'],
+                    ['browser_ui_click', 'Browser UI', 'Click a point on the desktop, in screenshot pixel coordinates'],
+                    ['browser_ui_type', 'Browser UI', 'Type text into the focused control (2000 characters max)'],
                     ['list_images', 'Images', 'List variants and whether they are installed'],
                     ['pull_image', 'Images', 'Pull an image from the nihil registry'],
                     ['list_tools', 'Images', 'List tools available in an image (optionally by category)'],
@@ -124,17 +144,26 @@ claude mcp list`}
               (default 60s, max 300s). A command that exceeds it is killed inside the container and
               reported with exit code 124, so a hung command never blocks the server.
             </Callout>
+            <Callout variant="note" title="Browser UI tools">
+              <code>start_container</code> cannot enable the Browser UI. Start the container yourself
+              with <code>nihil start desk --browser-ui</code> on the default <code>host</code> network,
+              then let the assistant use it. The tools read the Browser UI password from the container
+              configuration and connect to its VNC server on the host loopback, which a bridge
+              container does not expose. No browser is needed on the MCP side.
+            </Callout>
           </section>
 
           <section id="sessions" className="space-y-4">
             <h2 className="text-xl font-semibold text-white">One-off commands vs sessions</h2>
             <p className="text-slate-400 text-sm">
-              Use <code>exec_command</code> for independent commands that need no shared state. For
-              multi-step work (set a target, then scan, then enumerate), open a session so the
-              working directory and any variables you export carry across calls.
+              The assistant uses <code>exec_command</code> for independent commands that need no
+              shared state. For multi-step work (set a target, then scan, then enumerate), it opens a
+              session so the working directory and exported variables carry across calls. You do not
+              type these calls; this is what the assistant chains behind a request like the second
+              example above:
             </p>
             <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
-{`create_session("pentest-lab")        -> session_id
+{`create_session("scan")                 -> session_id
 exec_in_session(id, "export TARGET=10.10.10.1")
 exec_in_session(id, "nmap -sV $TARGET")   # same env + cwd
 close_session(id)`}
