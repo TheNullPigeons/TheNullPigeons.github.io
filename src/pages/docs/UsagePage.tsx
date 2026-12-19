@@ -375,7 +375,7 @@ nihil image channel main`}
                     ['nihil exec', 'Open shell or run one command; -e to set env vars'],
                     ['nihil stop', 'Stop running container'],
                     ['nihil restart', 'Restart container(s); use --no-shell to skip shell access'],
-                    ['nihil remove', 'Delete container(s); --wipe also erases ~/.nihil/workspaces/<name>'],
+                    ['nihil remove', 'Delete container(s); without a name, check several in a list (Space, a = all); --wipe also erases ~/.nihil/workspaces/<name>'],
                     ['nihil install', 'Pull image variant'],
                     ['nihil image list', 'List remote/local image variants'],
                     ['nihil image build', 'Build and publish image variants with GitHub Actions'],
