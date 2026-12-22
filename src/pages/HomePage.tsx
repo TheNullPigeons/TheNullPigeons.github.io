@@ -65,6 +65,11 @@ const fleet = [
     drawing: <><rect x="20" y="10" width="58" height="76" rx="4" /><path d="M32 10v76M13 27h14m-14 21h14m-14 21h14M43 30h23M43 45h16M43 60h23" /></>,
   },
   {
+    name: 'nihil-db', role: 'Scan database', desc: 'Hosts, services and findings from nmap, NetExec, BloodHound and nuclei, per engagement.', to: '/docs/nihil-db',
+    detail: 'Scan once. Query forever.',
+    drawing: <><ellipse cx="48" cy="20" rx="32" ry="10" /><path d="M16 20v56c0 5.5 14.3 10 32 10s32-4.5 32-10V20M16 39c0 5.5 14.3 10 32 10s32-4.5 32-10M16 58c0 5.5 14.3 10 32 10s32-4.5 32-10" /></>,
+  },
+  {
     name: 'nihil-resources', role: 'Shared arsenal', desc: 'Webshells, Windows binaries, AD scripts and wordlists mounted in every container.', to: '/docs/resources',
     detail: 'Your kit. Already packed.',
     drawing: <><path d="M8 25h30l9 10h41v44H8V25zM15 25V15h30l9 10h27v10" /><path d="M29 51l-9 8 9 8m12-18-7 20m12-18 9 8-9 8" /></>,
@@ -408,7 +413,9 @@ export const HomePage: React.FC = () => {
                   'group relative isolate overflow-hidden border p-6 md:p-8 flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition active:scale-[0.99] ' +
                   (i === 0 ? 'lg:col-span-7 border-cyan-700/50 bg-cyan-950/40 hover:border-cyan-400 min-h-[19rem] ' :
                     i === 1 ? 'lg:col-span-5 border-amber-700/40 bg-slate-900/60 hover:border-amber-400 min-h-[19rem] ' :
-                    'lg:col-span-3 border-slate-800 bg-ink-2/40 hover:border-cyan-600 min-h-[18rem] ')
+                    // shortcut: spans assume 7 cards (2 large, then 3 + 2 small); revisit when one is added.
+                    (i < 5 ? 'lg:col-span-4 ' : 'lg:col-span-6 ') + (i === fleet.length - 1 && fleet.length % 2 ? 'sm:col-span-2 ' : '') +
+                    'border-slate-800 bg-ink-2/40 hover:border-cyan-600 min-h-[18rem] ')
                 }
               >
                 <svg
