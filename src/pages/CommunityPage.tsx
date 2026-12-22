@@ -78,6 +78,7 @@ const parcels = [
   { name: 'nihil', licence: 'GPL-3.0' },
   { name: 'nihil-images', licence: 'GPL-3.0' },
   { name: 'nihil-history', licence: 'GPL-3.0' },
+  { name: 'nihil-db', licence: 'GPL-3.0' },
   { name: 'nihil-resources', licence: 'GPL-3.0' },
   { name: 'nihil-mcp', licence: 'GPL-3.0' },
   { name: 'nihil-ntp', licence: 'GPL-3.0' },

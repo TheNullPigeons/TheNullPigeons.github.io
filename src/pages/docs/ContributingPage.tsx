@@ -46,6 +46,7 @@ export const ContributingPage: React.FC = () => {
                 { name: 'nihil', desc: 'CLI wrapper', url: 'https://github.com/TheNullPigeons/nihil/issues' },
                 { name: 'nihil-images', desc: 'Docker images', url: 'https://github.com/TheNullPigeons/nihil-images/issues' },
                 { name: 'nihil-history', desc: 'Engagement manager', url: 'https://github.com/TheNullPigeons/nihil-history/issues' },
+                { name: 'nihil-db', desc: 'Engagement database', url: 'https://github.com/TheNullPigeons/nihil-db/issues' },
               ].map((repo) => (
                 <a
                   key={repo.name}

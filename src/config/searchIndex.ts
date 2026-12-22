@@ -104,6 +104,20 @@ export const searchIndex: SearchEntry[] = [
   { page: 'nihil-history', path: '/docs/nihil-history#storage', label: 'Data storage' },
   { page: 'nihil-history', path: '/docs/nihil-history#troubleshooting', label: 'Troubleshooting' },
 
+  // nihil-db
+  { page: 'nihil-db', path: '/docs/nihil-db', label: 'Store hosts, services and notes from scans, per engagement workspace.', keywords: ['ndb', 'msfdb', 'db_nmap', 'database'] },
+  { page: 'nihil-db', path: '/docs/nihil-db#quickstart', label: 'Quick start' },
+  { page: 'nihil-db', path: '/docs/nihil-db#workspaces', label: 'Workspaces', keywords: ['NIHIL_DB_WORKSPACE'] },
+  { page: 'nihil-db', path: '/docs/nihil-db#scope', label: 'Scope and exclusions' },
+  { page: 'nihil-db', path: '/docs/nihil-db#nmap', label: 'ndb nmap', keywords: ['db_nmap', 'exclude'] },
+  { page: 'nihil-db', path: '/docs/nihil-db#imports', label: 'Importers', keywords: ['masscan', 'nxc', 'netexec', 'bloodhound', 'rusthound', 'nessus', 'metasploit', 'naabu', 'httpx', 'nuclei'] },
+  { page: 'nihil-db', path: '/docs/nihil-db#query', label: 'Query and pipe to other tools', keywords: ['ips', 'targets', 'urls', 'csv', 'json', 'since'] },
+  { page: 'nihil-db', path: '/docs/nihil-db#manual', label: 'Hosts, services, notes and roles by hand', keywords: ['DC', 'ADCS', 'MSSQL'] },
+  { page: 'nihil-db', path: '/docs/nihil-db#etchosts', label: 'Managed /etc/hosts block', keywords: ['kerberos', 'etchosts'] },
+  { page: 'nihil-db', path: '/docs/nihil-db#tui', label: 'TUI and keyboard shortcuts', keywords: ['ndbt', 'ndbtf'] },
+  { page: 'nihil-db', path: '/docs/nihil-db#teamwork', label: 'Teamwork: shared database, export and merge', keywords: ['NIHIL_DB_HOME', 'export'] },
+  { page: 'nihil-db', path: '/docs/nihil-db#storage', label: 'Data storage' },
+  { page: 'nihil-db', path: '/docs/nihil-db#troubleshooting', label: 'Troubleshooting' },
   // MCP
   { page: 'nihil-mcp', path: '/docs/mcp', label: 'Model Context Protocol server for AI-assisted container management.', keywords: ['claude', 'model context protocol', 'ai assistant'] },
   { page: 'nihil-mcp', path: '/docs/mcp#install', label: 'Install' },

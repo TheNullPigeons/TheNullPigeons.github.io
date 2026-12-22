@@ -67,6 +67,12 @@ const sections: SidebarSection[] = [
     ],
   },
   {
+    title: 'Nihil DB',
+    items: [
+      { label: 'Overview & CLI', to: '/docs/nihil-db' },
+    ],
+  },
+  {
     title: 'Nihil MCP',
     items: [
       { label: 'Overview', to: '/docs/mcp' },
@@ -158,7 +164,7 @@ export const DocsLayout: React.FC<{ children: React.ReactNode }> = ({ children }
   useEffect(() => {
     const candidates = ['bash', 'powershell', 'json', 'yaml', 'python', 'xml', 'javascript', 'typescript', 'ini', 'dockerfile'];
     const commandLineRe = /^\s*(\$|#)?\s*[a-zA-Z0-9_.-]+(?:\s+[-][-\w]+|\s+[A-Za-z0-9_./~:@'"=+-]+)*\s*$/;
-    const terminalPrefixes = ['nihil ', 'nhi ', 'nxh ', 'docker ', 'git ', 'pip ', 'pipx ', 'python ', 'npm ', 'pnpm ', 'yarn ', 'curl ', 'wget ', 'sudo '];
+    const terminalPrefixes = ['nihil ', 'nhi ', 'ndb ', 'nxh ', 'docker ', 'git ', 'pip ', 'pipx ', 'python ', 'npm ', 'pnpm ', 'yarn ', 'curl ', 'wget ', 'sudo '];
     const looksLikeTerminal = (text: string) => {
       const lines = text
         .split('\n')

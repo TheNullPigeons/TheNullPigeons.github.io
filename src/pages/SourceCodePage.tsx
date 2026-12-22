@@ -18,6 +18,11 @@ const repos = [
     href: 'https://github.com/TheNullPigeons/nihil-history',
   },
   {
+    name: 'nihil-db',
+    description: 'Engagement database: hosts, services and notes from nmap, NetExec, BloodHound and more.',
+    href: 'https://github.com/TheNullPigeons/nihil-db',
+  },
+  {
     name: 'nihil-resources',
     description: 'Curated offensive security resources: wordlists, payloads, and references for pentest workflows.',
     href: 'https://github.com/TheNullPigeons/nihil-resources',

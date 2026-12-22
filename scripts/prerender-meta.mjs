@@ -24,6 +24,7 @@ const ROUTES = [
   ['/docs/completion', { title: 'TheNullPigeons - Shell Completion', description: 'Enable shell autocompletion for nihil commands.' }],
   ['/docs/history', { title: 'TheNullPigeons - Command History', description: 'Understand and manage nihil command history files.' }],
   ['/docs/images', { title: 'TheNullPigeons - Images', description: 'Compare nihil images and pick the best stack for your engagement.' }],
+  ['/docs/nihil-db', { title: 'TheNullPigeons - nihil-db', description: 'Store hosts, services and notes from nmap, NetExec, BloodHound and more, per engagement workspace.' }],
   ['/docs/nihil-history', { title: 'TheNullPigeons - nihil-history', description: 'Track credentials, hosts, and access links across engagements.' }],
   ['/docs/architecture', { title: 'TheNullPigeons - Architecture', description: 'Understand how nihil CLI, Docker manager, and image pipeline fit together.' }],
   ['/docs/configuration', { title: 'TheNullPigeons - Configuration', description: 'Configure nihil paths, resources, env variables, and command history.' }],

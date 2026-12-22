@@ -16,6 +16,7 @@ import { FaqPage } from './docs/FaqPage';
 import { AboutPage } from './docs/AboutPage';
 import { ImagesPage } from './docs/ImagesPage';
 import { NihilHistoryPage } from './docs/NihilHistoryPage';
+import { NihilDbPage } from './docs/NihilDbPage';
 import { ArchitecturePage } from './docs/ArchitecturePage';
 import { ConfigurationPage } from './docs/ConfigurationPage';
 import { NetworkVpnPage } from './docs/NetworkVpnPage';
@@ -81,6 +82,10 @@ export const App: React.FC = () => {
         <Route
           path="/docs/nihil-history"
           element={<DocsLayout><NihilHistoryPage /></DocsLayout>}
+        />
+        <Route
+          path="/docs/nihil-db"
+          element={<DocsLayout><NihilDbPage /></DocsLayout>}
         />
         <Route
           path="/docs/tools"

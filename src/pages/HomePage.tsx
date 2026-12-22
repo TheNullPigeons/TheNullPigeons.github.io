@@ -37,7 +37,7 @@ const demos: Demo[] = [
 const tickerTools = [
   'BloodHound CE', 'NetExec', 'Impacket', 'Certipy', 'bloodyAD', 'Responder', 'mitm6', 'Coercer',
   'evil-winrm', 'lsassy', 'DonPAPI', 'RustHound', 'Metasploit', 'ffuf', 'Nuclei', 'SQLMap',
-  'Chainsaw', 'Hayabusa', 'YARA', 'capa', 'Sleuth Kit', 'nihil-history', 'yazi', 'tmux',
+  'Chainsaw', 'Hayabusa', 'YARA', 'capa', 'Sleuth Kit', 'nihil-history', 'nihil-db', 'yazi', 'tmux',
 ];
 
 const images = [

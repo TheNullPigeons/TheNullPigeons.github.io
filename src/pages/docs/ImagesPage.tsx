@@ -111,6 +111,7 @@ nihil image list`}
                       {[
                         ['Core tools (vim, tmux, fzf...)', true, true, true],
                         ['nihil-history', true, true, true],
+                        ['nihil-db', true, true, true],
                         ['AD tools (netexec, impacket...)', true, true, false],
                         ['Web tools (sqlmap, nuclei...)', true, false, true],
                         ['OSINT tools (amass, theHarvester...)', true, false, true],
