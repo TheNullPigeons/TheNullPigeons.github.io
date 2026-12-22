@@ -186,11 +186,6 @@ export const HomePage: React.FC = () => {
 
         <div className="relative flex-1 max-w-[88rem] w-full mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-12 items-center">
           <div className="space-y-8 max-w-5xl min-w-0">
-            <p className="animate-rise inline-flex items-center gap-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-slate-400">
-              <span className="h-2 w-2 bg-amber-500" />
-              Nihil 1.0 · now in flight
-            </p>
-
             <h1
               className="animate-rise text-paper leading-[0.86] display tracking-[-0.01em] text-[clamp(3.4rem,7.6vw,7.5rem)]"
               style={{ animationDelay: '80ms' }}
