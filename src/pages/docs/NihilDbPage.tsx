@@ -188,7 +188,7 @@ ndb nmap -sV -iL targets.txt -oA scans/full   # keeps your own output files`}</C
               rows={[
                 ['ndb import nmap', 'nmap or masscan -oX; - reads stdin', 'Hosts, names, OS, services, NSE output as notes'],
                 ['ndb import nxc', 'nxc workspace (default: the active one, NXC_PATH honored)', 'Hosts NetExec reached per protocol, flags such as SMB signing as nxc.<proto> notes'],
-                ['ndb import bloodhound', 'Collector zip, directory or JSON files', 'Per host: OS, DC, delegation, LAPS, sessions, local admins; per DC: roastable accounts'],
+                ['ndb import bloodhound', 'Collector zip, directory or JSON files', 'Per host: delegation, RBCD, LAPS, sessions, admins, RDP/WinRM/DCOM users, end-of-life or stale; per DC: domain facts'],
                 ['ndb import nessus', '.nessus (v2)', 'Hosts, open ports, Low+ findings as nessus.<plugin-id> notes'],
                 ['ndb import msf', 'Metasploit db_export -f xml', 'Hosts, services, vulns as msf.<name> notes'],
                 ['ndb import naabu', 'naabu -json', 'Open ports'],
@@ -207,9 +207,20 @@ ndb nmap -sV -iL targets.txt -oA scans/full   # keeps your own output files`}</C
               computers by name only: each one is matched to a host already known under that name, or resolved
               through DNS (<code>--no-resolve</code> to skip). Import nmap or nxc results first so names are known.
             </p>
+            <div className="space-y-1 text-xs text-slate-400">
+              <p><span className="text-slate-300 font-medium">bloodhound (each host):</span> OS (flagged when end of life), DC, unconstrained, constrained and resource-based delegation, LAPS, sessions, local admins, RDP, WinRM and DCOM users, stale computers (no domain logon for 90 days).</p>
+              <p><span className="text-slate-300 font-medium">bloodhound.domain (each DC):</span> functional level, machine account quota, trusts and SID filtering, kerberoastable and AS-REP roastable accounts, users with unconstrained delegation, accounts without a required password, admins whose password never expires, SID history, descriptions that look like passwords.</p>
+            </div>
+            <p className="text-slate-400 text-sm">
+              Local groups are matched by their well-known RID, so localized Windows (Administrateurs) works.
+              Group memberships only appear when the collector gathered them (SharpHound with session or local group collection);
+              an LDAP-only collection gives the domain facts and delegation, not who can log on where.
+            </p>
             <Code>{`rusthound-ce -d $DOMAIN -u "$USER@$DOMAIN" -p "$PASSWORD" -i $DC_IP -c All -z
 ndb import bloodhound *_rusthound-ce.zip
-ndb notes -t bloodhound -S unconstrained`}</Code>
+ndb notes -t bloodhound -S unconstrained
+ndb notes -S "password in description"
+ndb notes -S "end of life"`}</Code>
           </section>
 
           <section id="query" className="space-y-4">
