@@ -93,10 +93,25 @@ nihil resources install --force   # re-clone after confirmation`}
               <h3 className="text-base font-semibold text-slate-200">update</h3>
               <p className="text-slate-400 text-sm">
                 Runs <code>git pull --ff-only</code> then{' '}
-                <code>git submodule update --init --recursive --remote --merge</code> on the local clone.
+                <code>git submodule update --init --recursive --remote --merge</code> on the local clone,
+                then re-downloads every enabled <code>url</code> and <code>release_asset</code> resource
+                of the catalog to its latest version. Tools are refreshed even when the nihil-resources
+                repository itself has not been updated yet. A resource that cannot be downloaded keeps the
+                version shipped by the repository.
+              </p>
+              <p className="text-slate-400 text-sm">
+                If the clone cannot be fast-forwarded, for example after the history of nihil-resources was
+                rewritten, the command resets it to the remote branch. Local commits are kept in a{' '}
+                <code>nihil-backup-*</code> branch, and a clone with uncommitted changes is left untouched.
+              </p>
+              <p className="text-slate-400 text-sm">
+                Use <code className="text-amber-300">--pinned</code> to rely only on what the nihil-resources
+                repository ships: submodules stay on the commits it pins and no tool is re-downloaded. It also
+                brings a previously refreshed clone back to the repository content.
               </p>
               <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
-{`nihil resources update`}
+{`nihil resources update
+nihil resources update --pinned   # only what nihil-resources ships`}
               </pre>
             </div>
 
