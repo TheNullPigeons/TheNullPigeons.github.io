@@ -82,6 +82,12 @@ nihil start my-lab`}
                 Clones the nihil-resources repository with all submodules. Fails if the destination
                 already exists unless <code className="text-amber-300">--force</code> is passed.
               </p>
+              <p className="text-slate-400 text-sm">
+                nihil-resources follows the image channel: on the <code>dev</code> channel
+                (<code>nihil image channel dev</code>) <code>install</code> clones the <code>dev</code> branch, and{' '}
+                <code>update</code> moves an existing clone to the branch of the current channel. A clone
+                sitting on any other branch is left where it is.
+              </p>
               <pre className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 font-mono">
 {`nihil resources install
 nihil resources install --path ~/dev/nihil-resources

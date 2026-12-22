@@ -208,7 +208,7 @@ build:
 
 image_sources:
   active: upstream             # upstream | personal
-  channel: main                # main | dev (upstream images)
+  channel: main                # main | dev (upstream images and nihil-resources branch)
   upstream_repo: TheNullPigeons/nihil-images
   personal_repo: null          # GitHub fork used for customized images
   personal_branch: null        # branch used for customized images`}
