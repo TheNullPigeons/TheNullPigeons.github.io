@@ -217,7 +217,7 @@ nihil uninstall --unused`}
               <code>nihil remove --workspaces old1 old2</code>) and asks for confirmation unless <code>--force</code> is set.
               In that list, <code>e</code> checks every empty workspace at once, and a number typed first checks those
               holding exactly that many items (<code>3e</code>). Without the list, <code>--empty</code> deletes every
-              orphaned workspace that contains nothing and <code>--items N</code> those holding exactly N items.
+              orphaned workspace that contains nothing and <code>--items N</code> those holding exactly N items (several counts at once: <code>--items 0,1,2</code>).
             </Callout>
           </section>
 
@@ -382,7 +382,7 @@ nihil image channel main`}
                     ['nihil exec', 'Open shell or run one command; -e to set env vars'],
                     ['nihil stop', 'Stop running container'],
                     ['nihil restart', 'Restart container(s); use --no-shell to skip shell access'],
-                    ['nihil remove', 'Delete container(s); without a name, check several in a list (Space, v = range, / = search, a = all); --wipe also erases ~/.nihil/workspaces/<name>; --workspaces deletes orphaned workspaces instead (--empty: all the empty ones, --items N: those with N items)'],
+                    ['nihil remove', 'Delete container(s); without a name, check several in a list (Space, v = range, / = search, a = all); --wipe also erases ~/.nihil/workspaces/<name>; --workspaces deletes orphaned workspaces instead (--empty: all the empty ones, --items 1,2: those with 1 or 2 items)'],
                     ['nihil install', 'Pull image variant'],
                     ['nihil image list', 'List remote/local image variants'],
                     ['nihil image build', 'Build and publish image variants with GitHub Actions'],
