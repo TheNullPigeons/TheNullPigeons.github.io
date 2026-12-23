@@ -87,12 +87,13 @@ export const NihilDbPage: React.FC = () => {
                 { title: 'Scope', desc: 'In-scope networks and exclusions; ndb nmap adds --exclude and warns about targets outside it' },
                 { title: 'Importers', desc: 'nmap, masscan, NetExec, BloodHound, Certipy, Nessus, Metasploit, naabu, httpx, nuclei' },
                 { title: 'Console', desc: 'ndb alone opens a prompt with the workspace in it, Tab completion and history' },
-                { title: 'Notes', desc: 'NSE output, nxc flags, findings and your own notes, with a severity, attached to a host or a service' },
+                { title: 'Findings', desc: 'ndb notes lists vulnerabilities and your own notes; NSE output and AD facts stay with their host' },
+                { title: 'Tags', desc: 'smb-signing-off, laps-off, esc8... set by imports: ndb hosts --tag smb-signing-off -f ips' },
                 { title: 'Roles and owned', desc: 'DC, ADCS and MSSQL set by imports, like nihil-history roles; mark the hosts you own' },
                 { title: 'Pipe-friendly', desc: 'ips, targets, urls, etchosts, csv and json output; errors go to stderr' },
                 { title: '/etc/hosts', desc: 'A managed block with every known name, FQDN first, updated in place' },
                 { title: 'Teamwork', desc: 'A shared database with one workspace per teammate, or export and merge JSON' },
-                { title: 'TUI', desc: 'Browse, search, copy and delete with the same keys as nihil-history' },
+                { title: 'TUI', desc: 'Hosts, services, findings and a map of the domains, with the same keys as nihil-history' },
               ].map((f) => (
                 <div key={f.title} className="p-3 rounded-xl bg-gradient-to-r from-emerald-500/5 to-transparent border border-emerald-500/20 hover:border-emerald-500/35 transition-colors">
                   <p className="text-sm font-medium text-emerald-300">{f.title}</p>
@@ -218,15 +219,16 @@ ndb nmap -sV -iL targets.txt -oA scans/full   # keeps your own output files`}</C
               Group memberships only appear when the collector gathered them (SharpHound with session or local group collection);
               an LDAP-only collection gives the domain facts and delegation, not who can log on where.
               Reading local group members needs an account with admin rights on the target.
-              The nhi lines read only usernames and domains from nihil-history's current engagement, never secrets:
-              re-import after adding credentials to nhi.
+              <code>ndb host show</code> and the TUI open each host with what nhi credentials reach it: what nxc
+              confirmed in nihil-history (read live), the machine's local accounts, and the BloodHound rights above.
+              Only usernames, domains and access flags are read, never secrets; re-import BloodHound after adding
+              credentials to nhi to refresh its part.
             </p>
             <Code>{`rusthound-ce -d $DOMAIN -u "$USER@$DOMAIN" -p "$PASSWORD" -i $DC_IP -c All -z
 ndb import bloodhound *_rusthound-ce.zip
-ndb notes -t bloodhound -S unconstrained
-ndb notes -S "password in description"
-ndb notes -S "end of life"
-ndb notes -S "nhi credential"`}</Code>
+ndb hosts --tag unconstrained
+ndb notes -t bloodhound -S "password in description"
+ndb host show 10.1.10.11          # access with nhi credentials first`}</Code>
             <h3 className="text-base font-medium text-white mt-6">AD CS (Certipy)</h3>
             <p className="text-slate-400 text-sm">
               Certipy judges each template from the account that ran the query, so run it with the account you
@@ -244,8 +246,12 @@ ndb hosts --role DC --up
 ndb services -p 22,445,8000-8100
 ndb services -S apache            # name or banner
 ndb services -a                   # also closed and filtered
-ndb notes -t smb2-security-mode
+ndb notes                         # findings: vulnerabilities from low up and your own notes
+ndb notes -a                      # also tool output: NSE, nxc, BloodHound, fingerprints
+ndb notes -t smb2-security-mode   # any type, finding or not
 ndb notes -H 10.0.0.5 -p 443
+ndb hosts --tag smb-signing-off -f ips > relay.txt
+ndb tags                          # every tag with its number of hosts
 ndb search jenkins                # hosts, services and notes at once
 ndb host show 10.0.0.5            # everything about one host
 ndb services --since 2h           # first seen in the last 2 hours (30m, 1d...)
@@ -257,6 +263,22 @@ ndb hosts --owned`}</Code>
               vulnerable CAs and templates high, and <code>ndb note add --severity</code> sets one by hand.
               Every import bumps the last time it saw a service or note; to retest, rescan and list
               <code>--not-seen</code>. Nothing is deleted, and JSON and CSV carry <code>last_seen</code>.
+              The notes table shows the first line of each note; JSON, CSV and <code>host show</code> the whole text.
+            </p>
+            <Table
+              head={['Tag', 'Set by']}
+              rows={[
+                ['smb-signing-off', 'nxc smb, nmap smb2-security-mode'],
+                ['smbv1, spooler, zerologon, petitpotam', 'nxc smb'],
+                ['ldap-signing-off, ldap-channel-binding-off', 'nxc ldap'],
+                ['rdp-nla-off', 'nxc rdp'],
+                ['laps-off, unconstrained, constrained-delegation, rbcd, eol, stale', 'BloodHound (laps-off and unconstrained skip DCs)'],
+                ['esc1, esc8...', 'Certipy, on the CA server'],
+              ]}
+            />
+            <p className="text-slate-400 text-sm">
+              Each tool owns its tags: when a rescan finds the condition gone, that tool's tag comes off, and
+              another tool's stays. Several <code>--tag</code> values keep hosts with all of them.
             </p>
             <Table
               head={['-f', 'Output', 'Example']}
@@ -280,6 +302,7 @@ ndb host add 10.0.0.5 -n dc01.corp.local --replace   # names accumulate; --repla
 ndb service add 10.0.0.5 8443 -n https -b "Jetty 9.4"
 ndb note add 10.0.0.5 "default creds on the iDRAC" -p 443 --severity high
 ndb host owned 10.0.0.5                                 # compromised (--no takes the mark off)
+ndb host tag 10.0.0.5 vpn-gw,priority                   # your own tags (--rm takes any tag off)
 ndb note rm 12
 ndb host rm 10.0.0.9                                    # with its services and notes`}</Code>
             <p className="text-slate-400 text-sm">
@@ -328,19 +351,26 @@ ndb(client-x)> exit`}</Code>
             <h2 className="text-xl font-semibold text-white">TUI</h2>
             <p className="text-slate-400 text-sm">
               <code>ndbt</code> opens the interface below your command, <code>ndbtf</code> in full screen
-              (<code>ndb tui</code> also works). Three tabs: Hosts, Services, Notes.
+              (<code>ndb tui</code> also works). Four tabs: Hosts, Services, Findings and Map.
+            </p>
+            <p className="text-slate-400 text-sm">
+              The Map tab shows the workspace as a tree: domains (from host names, with their trusts), then hosts
+              without a domain by subnet, each group with its counts of hosts, owned hosts and findings by severity.
+              A host shows its roles, owned mark, findings and tags; unfolding it lists its nhi access, findings and
+              services. The tree loads as it unfolds: a domain past 100 hosts opens into /24 subnets first, so it stays
+              usable on thousands of hosts.
             </p>
             <Table
               head={['Key', 'Action']}
               rows={[
-                ['1 / 2 / 3 or F1 / F2 / F3', 'Hosts, Services, Notes'],
+                ['1 / 2 / 3 / 4 or F1 to F4', 'Hosts, Services, Findings, Map'],
                 ['h / l', 'Previous / next tab'],
                 ['j / k, g / G', 'Move, jump to top / bottom'],
-                ['Enter', 'Details: a host with its services and notes, or a note in full'],
+                ['Enter', 'Details: a host with its nhi access, services and notes, or a note in full; on the map, unfold'],
                 ['/', 'Fuzzy search in the active tab; Enter keeps it, Esc clears it'],
                 ['y', 'Copy the IP or ip:port (OSC 52: works over SSH and in containers)'],
-                ['d', 'Delete the row, after confirmation'],
-                ['o', 'Mark the host owned, or take the mark off'],
+                ['d', 'Delete the row, after confirmation (not on the map)'],
+                ['o', 'Mark the host owned, or take the mark off (Hosts tab and map)'],
                 ['Ctrl+E', 'Switch workspace'],
                 ['r', 'Reload from the database (after an import in another shell)'],
                 ['?', 'Help'],
@@ -373,7 +403,7 @@ ndb import json acme.json      # on the other: merged into the active workspace`
 
           <section id="report" className="space-y-4">
             <h2 className="text-xl font-semibold text-white">Report</h2>
-            <Code>{`ndb report -o acme.md     # Markdown: medium+ findings first, then hosts, services, notes
+            <Code>{`ndb report -o acme.md     # Markdown: medium+ findings first, then hosts with their tags, services, findings
 ndb report -a             # include out-of-scope hosts`}</Code>
           </section>
 
