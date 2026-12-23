@@ -87,13 +87,13 @@ export const NihilDbPage: React.FC = () => {
                 { title: 'Scope', desc: 'In-scope networks and exclusions; ndb nmap adds --exclude and warns about targets outside it' },
                 { title: 'Importers', desc: 'nmap, masscan, NetExec, BloodHound, Certipy, Nessus, Metasploit, naabu, httpx, nuclei' },
                 { title: 'Console', desc: 'ndb alone opens a prompt with the workspace in it, Tab completion and history' },
-                { title: 'Findings', desc: 'ndb notes lists vulnerabilities and your own notes; NSE output and AD facts stay with their host' },
+                { title: 'Notes and findings', desc: 'ndb notes keeps every tool output; ndb findings, next to it, only vulnerabilities and your own notes' },
                 { title: 'Tags', desc: 'smb-signing-off, laps-off, esc8... set by imports: ndb hosts --tag smb-signing-off -f ips' },
                 { title: 'Roles and owned', desc: 'DC, ADCS and MSSQL set by imports, like nihil-history roles; mark the hosts you own' },
                 { title: 'Pipe-friendly', desc: 'ips, targets, urls, etchosts, csv and json output; errors go to stderr' },
                 { title: '/etc/hosts', desc: 'A managed block with every known name, FQDN first, updated in place' },
                 { title: 'Teamwork', desc: 'A shared database with one workspace per teammate, or export and merge JSON' },
-                { title: 'TUI', desc: 'Hosts, services, findings and a map of the domains, with the same keys as nihil-history' },
+                { title: 'TUI', desc: 'Hosts, services, findings, notes and a drawn map of the domains, with the same keys as nihil-history' },
               ].map((f) => (
                 <div key={f.title} className="p-3 rounded-xl bg-gradient-to-r from-emerald-500/5 to-transparent border border-emerald-500/20 hover:border-emerald-500/35 transition-colors">
                   <p className="text-sm font-medium text-emerald-300">{f.title}</p>
@@ -246,9 +246,9 @@ ndb hosts --role DC --up
 ndb services -p 22,445,8000-8100
 ndb services -S apache            # name or banner
 ndb services -a                   # also closed and filtered
-ndb notes                         # findings: vulnerabilities from low up and your own notes
-ndb notes -a                      # also tool output: NSE, nxc, BloodHound, fingerprints
-ndb notes -t smb2-security-mode   # any type, finding or not
+ndb notes                         # every note: NSE, nxc, BloodHound, findings, yours
+ndb findings                      # only vulnerabilities from low up and your own notes
+ndb notes -t smb2-security-mode
 ndb notes -H 10.0.0.5 -p 443
 ndb hosts --tag smb-signing-off -f ips > relay.txt
 ndb tags                          # every tag with its number of hosts
@@ -263,7 +263,8 @@ ndb hosts --owned`}</Code>
               vulnerable CAs and templates high, and <code>ndb note add --severity</code> sets one by hand.
               Every import bumps the last time it saw a service or note; to retest, rescan and list
               <code>--not-seen</code>. Nothing is deleted, and JSON and CSV carry <code>last_seen</code>.
-              The notes table shows the first line of each note; JSON, CSV and <code>host show</code> the whole text.
+              <code>ndb findings</code> takes the same filters as <code>ndb notes</code> and shows one line per finding;
+              JSON, CSV and <code>host show</code> carry the whole text.
             </p>
             <Table
               head={['Tag', 'Set by']}
@@ -351,22 +352,24 @@ ndb(client-x)> exit`}</Code>
             <h2 className="text-xl font-semibold text-white">TUI</h2>
             <p className="text-slate-400 text-sm">
               <code>ndbt</code> opens the interface below your command, <code>ndbtf</code> in full screen
-              (<code>ndb tui</code> also works). Four tabs: Hosts, Services, Findings and Map.
+              (<code>ndb tui</code> also works). Five tabs: Hosts, Services, Findings, Notes and Map.
             </p>
             <p className="text-slate-400 text-sm">
-              The Map tab shows the workspace as a tree: domains (from host names, with their trusts), then hosts
-              without a domain by subnet, each group with its counts of hosts, owned hosts and findings by severity.
-              A host shows its roles, owned mark, findings and tags; unfolding it lists its nhi access, findings and
-              services. The tree loads as it unfolds: a domain past 100 hosts opens into /24 subnets first, so it stays
-              usable on thousands of hosts.
+              The Map tab draws the information system. Each AD forest is a tree of domain boxes, parent above
+              child, with forest trusts as labelled lines; hosts without a domain sit below in subnet boxes. Every
+              box counts its hosts, DCs, owned hosts and findings by severity, and its border takes the colour of the
+              worst finding. Enter zooms into a domain or subnet down to one box per host (roles, findings, tags),
+              then opens the host's details; Backspace zooms out. A domain past 100 hosts opens on its /24s first,
+              and many /24s gather in /16s, so each level stays readable on thousands of hosts.
             </p>
             <Table
               head={['Key', 'Action']}
               rows={[
-                ['1 / 2 / 3 / 4 or F1 to F4', 'Hosts, Services, Findings, Map'],
+                ['1 to 5 or F1 to F5', 'Hosts, Services, Findings, Notes, Map'],
                 ['h / l', 'Previous / next tab'],
                 ['j / k, g / G', 'Move, jump to top / bottom'],
-                ['Enter', 'Details: a host with its nhi access, services and notes, or a note in full; on the map, unfold'],
+                ['Enter', 'Details: a host with its nhi access, services and notes, or a note in full; on the map, zoom in'],
+                ['Arrows, Backspace', 'On the map: move between boxes, zoom out'],
                 ['/', 'Fuzzy search in the active tab; Enter keeps it, Esc clears it'],
                 ['y', 'Copy the IP or ip:port (OSC 52: works over SSH and in containers)'],
                 ['d', 'Delete the row, after confirmation (not on the map)'],
