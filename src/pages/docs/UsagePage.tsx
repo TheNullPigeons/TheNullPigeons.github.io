@@ -207,10 +207,17 @@ nihil uninstall --unused`}
             </p>
             <Callout variant="warning" title="Removing containers and their data">
               <code>nihil remove &lt;name&gt;</code> deletes the container but keeps its <code>/workspace</code> on the
-              host. Add <code>--wipe</code> to also delete that workspace directory permanently (it asks for
+              host (an empty workspace in <code>~/.nihil/workspaces</code> is removed with it). Add <code>--wipe</code> to also delete that workspace directory permanently (it asks for
               confirmation unless <code>--force</code> is set). Only the workspace nihil created in
               <code>~/.nihil/workspaces/&lt;name&gt;</code> can be wiped: a folder mounted with <code>--workspace</code> or
               <code>--workspace-here</code> is yours and is never deleted.
+              Workspaces left behind by an earlier remove without <code>--wipe</code> can be cleaned up later with{' '}
+              <code>nihil remove --workspaces</code>: it lists the directories in <code>~/.nihil/workspaces</code> that
+              no container uses any more, lets you check the ones to delete (or name them:{' '}
+              <code>nihil remove --workspaces old1 old2</code>) and asks for confirmation unless <code>--force</code> is set.
+              In that list, <code>e</code> checks every empty workspace at once, and a number typed first checks those
+              holding exactly that many items (<code>3e</code>). Without the list, <code>--empty</code> deletes every
+              orphaned workspace that contains nothing and <code>--items N</code> those holding exactly N items.
             </Callout>
           </section>
 
@@ -375,7 +382,7 @@ nihil image channel main`}
                     ['nihil exec', 'Open shell or run one command; -e to set env vars'],
                     ['nihil stop', 'Stop running container'],
                     ['nihil restart', 'Restart container(s); use --no-shell to skip shell access'],
-                    ['nihil remove', 'Delete container(s); without a name, check several in a list (Space, v = range, / = search, a = all); --wipe also erases ~/.nihil/workspaces/<name>'],
+                    ['nihil remove', 'Delete container(s); without a name, check several in a list (Space, v = range, / = search, a = all); --wipe also erases ~/.nihil/workspaces/<name>; --workspaces deletes orphaned workspaces instead (--empty: all the empty ones, --items N: those with N items)'],
                     ['nihil install', 'Pull image variant'],
                     ['nihil image list', 'List remote/local image variants'],
                     ['nihil image build', 'Build and publish image variants with GitHub Actions'],
