@@ -385,14 +385,25 @@ ndb(client-x)> exit`}</Code>
           <section id="teamwork" className="space-y-4">
             <h2 className="text-xl font-semibold text-white">Teamwork</h2>
             <p className="text-slate-400 text-sm">
-              Containers on the same machine can share one database: point <code>NIHIL_DB_HOME</code> at a shared
-              directory and give each teammate a workspace with <code>NIHIL_DB_WORKSPACE</code>. Concurrent imports
-              and first-run migrations are safe; reads never wait for an import.
+              Containers on the same machine can share one database while keeping their own nihil workspace.
+              nihil mounts <code>~/.nihil/my-resources</code> read-write into every container at
+              <code>/opt/my-resources</code>: point <code>NIHIL_DB_HOME</code> there. Concurrent imports and
+              first-run migrations are safe; reads never wait for an import.
+            </p>
+            <Code>{`nihil start alice -e NIHIL_DB_HOME=/opt/my-resources/nihil-db
+nihil start bob   -e NIHIL_DB_HOME=/opt/my-resources/nihil-db
+
+ndb workspace add acme     # once, in either container
+ndb workspace use acme     # in each: what one imports, the other sees at once`}</Code>
+            <p className="text-slate-400 text-sm">
+              To keep each teammate's data apart in the same database, give each container its own ndb workspace
+              with <code>NIHIL_DB_WORKSPACE</code>:
             </p>
             <Code>{`nihil start alice -e NIHIL_DB_HOME=/opt/my-resources/nihil-db -e NIHIL_DB_WORKSPACE=alice
 nihil start bob   -e NIHIL_DB_HOME=/opt/my-resources/nihil-db -e NIHIL_DB_WORKSPACE=bob
+ndb workspace add $NIHIL_DB_WORKSPACE   # in each container
 
-NIHIL_DB_WORKSPACE=bob ndb hosts      # read a teammate's workspace`}</Code>
+NIHIL_DB_WORKSPACE=bob ndb hosts        # read a teammate's workspace`}</Code>
             <p className="text-slate-400 text-sm">
               Between machines, export and merge instead:
             </p>
