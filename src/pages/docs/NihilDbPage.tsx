@@ -64,7 +64,7 @@ export const NihilDbPage: React.FC = () => {
                 'One workspace per engagement: ndb workspace add acme.',
                 'Set the scope first; ndb nmap then keeps out-of-scope addresses out of the scan.',
                 'Scan with ndb nmap, then import nxc, BloodHound and the rest as you go.',
-                'Query with -p, -S, --role, --since and pipe -f ips / targets / urls into other tools.',
+                'Query with -p, -S, --role, --since, --severity and pipe -f ips / targets / urls into other tools.',
                 'nihil-history remembers who you are (creds); nihil-db remembers what is out there (hosts, ports, findings).',
               ]}
             />
@@ -86,8 +86,9 @@ export const NihilDbPage: React.FC = () => {
                 { title: 'ndb nmap', desc: 'Runs nmap and imports the result, like msf db_nmap; Ctrl-C still imports what was found' },
                 { title: 'Scope', desc: 'In-scope networks and exclusions; ndb nmap adds --exclude and warns about targets outside it' },
                 { title: 'Importers', desc: 'nmap, masscan, NetExec, BloodHound, Certipy, Nessus, Metasploit, naabu, httpx, nuclei' },
-                { title: 'Notes', desc: 'NSE output, nxc flags, findings and your own notes, attached to a host or a service' },
-                { title: 'Roles', desc: 'DC, ADCS and MSSQL set by imports, like nihil-history roles' },
+                { title: 'Console', desc: 'ndb alone opens a prompt with the workspace in it, Tab completion and history' },
+                { title: 'Notes', desc: 'NSE output, nxc flags, findings and your own notes, with a severity, attached to a host or a service' },
+                { title: 'Roles and owned', desc: 'DC, ADCS and MSSQL set by imports, like nihil-history roles; mark the hosts you own' },
                 { title: 'Pipe-friendly', desc: 'ips, targets, urls, etchosts, csv and json output; errors go to stderr' },
                 { title: '/etc/hosts', desc: 'A managed block with every known name, FQDN first, updated in place' },
                 { title: 'Teamwork', desc: 'A shared database with one workspace per teammate, or export and merge JSON' },
@@ -247,7 +248,16 @@ ndb notes -t smb2-security-mode
 ndb notes -H 10.0.0.5 -p 443
 ndb search jenkins                # hosts, services and notes at once
 ndb host show 10.0.0.5            # everything about one host
-ndb services --since 2h           # first seen in the last 2 hours (30m, 1d...)`}</Code>
+ndb services --since 2h           # first seen in the last 2 hours (30m, 1d...)
+ndb notes --severity high         # high and critical findings
+ndb services --not-seen 2h        # not found again by an import in 2 hours: gone since a rescan
+ndb hosts --owned`}</Code>
+            <p className="text-slate-400 text-sm">
+              Severities are info, low, medium, high and critical: nuclei and Nessus bring theirs, Certipy marks
+              vulnerable CAs and templates high, and <code>ndb note add --severity</code> sets one by hand.
+              Every import bumps the last time it saw a service or note; to retest, rescan and list
+              <code>--not-seen</code>. Nothing is deleted, and JSON and CSV carry <code>last_seen</code>.
+            </p>
             <Table
               head={['-f', 'Output', 'Example']}
               rows={[
@@ -268,7 +278,8 @@ ndb services --since 2h           # first seen in the last 2 hours (30m, 1d...)`
             <Code>{`ndb host add 10.0.0.5 -n dc01.corp.local --os "Windows Server 2022" -r DC
 ndb host add 10.0.0.5 -n dc01.corp.local --replace   # names accumulate; --replace drops a wrong one
 ndb service add 10.0.0.5 8443 -n https -b "Jetty 9.4"
-ndb note add 10.0.0.5 "default creds on the iDRAC" -p 443
+ndb note add 10.0.0.5 "default creds on the iDRAC" -p 443 --severity high
+ndb host owned 10.0.0.5                                 # compromised (--no takes the mark off)
 ndb note rm 12
 ndb host rm 10.0.0.9                                    # with its services and notes`}</Code>
             <p className="text-slate-400 text-sm">
@@ -295,6 +306,24 @@ ndb etchosts --apply -a   # include out-of-scope hosts`}</Code>
             </p>
           </section>
 
+          <section id="console" className="space-y-4">
+            <h2 className="text-xl font-semibold text-white">Console</h2>
+            <p className="text-slate-400 text-sm">
+              <code>ndb</code> alone in a terminal (or <code>ndb console</code>) opens a prompt, msfconsole style:
+              every command without the <code>ndb</code> prefix, the active workspace in the prompt, Tab completion
+              of commands, options, host IPs and workspace names, and history kept across sessions.
+              <code>!cmd</code> runs a shell command, <code>help hosts</code> shows a command's help, <code>exit</code> leaves.
+              Piped or in a script, <code>ndb</code> alone still prints the help.
+            </p>
+            <Code>{`ndb
+ndb(goad)> nmap -sV -sC 10.1.10.20
+ndb(goad)> hosts --role DC
+ndb(goad)> notes --severity high
+ndb(goad)> host owned 10.1.10.12
+ndb(goad)> workspace use client-x
+ndb(client-x)> exit`}</Code>
+          </section>
+
           <section id="tui" className="space-y-4">
             <h2 className="text-xl font-semibold text-white">TUI</h2>
             <p className="text-slate-400 text-sm">
@@ -311,6 +340,7 @@ ndb etchosts --apply -a   # include out-of-scope hosts`}</Code>
                 ['/', 'Fuzzy search in the active tab; Enter keeps it, Esc clears it'],
                 ['y', 'Copy the IP or ip:port (OSC 52: works over SSH and in containers)'],
                 ['d', 'Delete the row, after confirmation'],
+                ['o', 'Mark the host owned, or take the mark off'],
                 ['Ctrl+E', 'Switch workspace'],
                 ['r', 'Reload from the database (after an import in another shell)'],
                 ['?', 'Help'],
@@ -343,7 +373,7 @@ ndb import json acme.json      # on the other: merged into the active workspace`
 
           <section id="report" className="space-y-4">
             <h2 className="text-xl font-semibold text-white">Report</h2>
-            <Code>{`ndb report -o acme.md     # Markdown: hosts, services, notes
+            <Code>{`ndb report -o acme.md     # Markdown: medium+ findings first, then hosts, services, notes
 ndb report -a             # include out-of-scope hosts`}</Code>
           </section>
 
@@ -392,6 +422,7 @@ ndb report -a             # include out-of-scope hosts`}</Code>
             { id: 'query', label: 'Query and pipe' },
             { id: 'manual', label: 'By hand and roles' },
             { id: 'etchosts', label: '/etc/hosts' },
+            { id: 'console', label: 'Console' },
             { id: 'tui', label: 'TUI' },
             { id: 'teamwork', label: 'Teamwork' },
             { id: 'report', label: 'Report' },
