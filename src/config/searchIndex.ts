@@ -110,7 +110,7 @@ export const searchIndex: SearchEntry[] = [
   { page: 'nihil-db', path: '/docs/nihil-db#workspaces', label: 'Workspaces', keywords: ['NIHIL_DB_WORKSPACE'] },
   { page: 'nihil-db', path: '/docs/nihil-db#scope', label: 'Scope and exclusions' },
   { page: 'nihil-db', path: '/docs/nihil-db#nmap', label: 'ndb nmap', keywords: ['db_nmap', 'exclude'] },
-  { page: 'nihil-db', path: '/docs/nihil-db#imports', label: 'Importers', keywords: ['masscan', 'nxc', 'netexec', 'bloodhound', 'rusthound', 'nessus', 'metasploit', 'naabu', 'httpx', 'nuclei'] },
+  { page: 'nihil-db', path: '/docs/nihil-db#imports', label: 'Importers', keywords: ['masscan', 'nxc', 'netexec', 'bloodhound', 'rusthound', 'nessus', 'metasploit', 'naabu', 'httpx', 'nuclei', 'certipy', 'adcs', 'esc1'] },
   { page: 'nihil-db', path: '/docs/nihil-db#query', label: 'Query and pipe to other tools', keywords: ['ips', 'targets', 'urls', 'csv', 'json', 'since'] },
   { page: 'nihil-db', path: '/docs/nihil-db#manual', label: 'Hosts, services, notes and roles by hand', keywords: ['DC', 'ADCS', 'MSSQL'] },
   { page: 'nihil-db', path: '/docs/nihil-db#etchosts', label: 'Managed /etc/hosts block', keywords: ['kerberos', 'etchosts'] },

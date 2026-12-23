@@ -44,7 +44,7 @@ export const NihilDbPage: React.FC = () => {
         </h1>
         <p className="text-slate-400 text-sm md:text-base max-w-2xl">
           A Metasploit-style database for scan results: hosts, services and notes, grouped in workspaces.
-          Feed it from nmap, NetExec, BloodHound, Nessus and ProjectDiscovery tools, then query it and pipe
+          Feed it from nmap, NetExec, BloodHound, Certipy, Nessus and ProjectDiscovery tools, then query it and pipe
           targets into the next tool. No PostgreSQL, no service to start: one SQLite file.
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -85,7 +85,7 @@ export const NihilDbPage: React.FC = () => {
               {[
                 { title: 'ndb nmap', desc: 'Runs nmap and imports the result, like msf db_nmap; Ctrl-C still imports what was found' },
                 { title: 'Scope', desc: 'In-scope networks and exclusions; ndb nmap adds --exclude and warns about targets outside it' },
-                { title: 'Importers', desc: 'nmap, masscan, NetExec, BloodHound, Nessus, Metasploit, naabu, httpx, nuclei' },
+                { title: 'Importers', desc: 'nmap, masscan, NetExec, BloodHound, Certipy, Nessus, Metasploit, naabu, httpx, nuclei' },
                 { title: 'Notes', desc: 'NSE output, nxc flags, findings and your own notes, attached to a host or a service' },
                 { title: 'Roles', desc: 'DC, ADCS and MSSQL set by imports, like nihil-history roles' },
                 { title: 'Pipe-friendly', desc: 'ips, targets, urls, etchosts, csv and json output; errors go to stderr' },
@@ -189,6 +189,7 @@ ndb nmap -sV -iL targets.txt -oA scans/full   # keeps your own output files`}</C
                 ['ndb import nmap', 'nmap or masscan -oX; - reads stdin', 'Hosts, names, OS, services, NSE output as notes'],
                 ['ndb import nxc', 'nxc workspace (default: the active one, NXC_PATH honored)', 'Hosts NetExec reached per protocol, flags such as SMB signing as nxc.<proto> notes'],
                 ['ndb import bloodhound', 'Collector zip, directory or JSON files', 'Per host: delegation, RBCD, LAPS, sessions, admins, RDP/WinRM/DCOM users, end-of-life or stale; per DC: domain facts'],
+                ['ndb import certipy', 'certipy find -json (*_Certipy.json)', 'Each CA and its enabled, vulnerable templates (ESC1...) as certipy notes on the CA host, ADCS role'],
                 ['ndb import nessus', '.nessus (v2)', 'Hosts, open ports, Low+ findings as nessus.<plugin-id> notes'],
                 ['ndb import msf', 'Metasploit db_export -f xml', 'Hosts, services, vulns as msf.<name> notes'],
                 ['ndb import naabu', 'naabu -json', 'Open ports'],
@@ -208,19 +209,31 @@ ndb nmap -sV -iL targets.txt -oA scans/full   # keeps your own output files`}</C
               through DNS (<code>--no-resolve</code> to skip). Import nmap or nxc results first so names are known.
             </p>
             <div className="space-y-1 text-xs text-slate-400">
-              <p><span className="text-slate-300 font-medium">bloodhound (each host):</span> OS (flagged when end of life), DC, unconstrained, constrained and resource-based delegation, LAPS, sessions, local admins, RDP, WinRM and DCOM users, stale computers (no domain logon for 90 days).</p>
-              <p><span className="text-slate-300 font-medium">bloodhound.domain (each DC):</span> functional level, machine account quota, trusts and SID filtering, kerberoastable and AS-REP roastable accounts, users with unconstrained delegation, accounts without a required password, admins whose password never expires, SID history, descriptions that look like passwords.</p>
+              <p><span className="text-slate-300 font-medium">bloodhound (each host):</span> OS (flagged when end of life), DC, unconstrained, constrained and resource-based delegation, LAPS, sessions, local admins, RDP, WinRM and DCOM users, stale computers (no domain logon for 90 days before the collection), and which accounts nhi holds credentials for can reach the host (local admin, RDP, WinRM, DCOM or RBCD, nested groups included).</p>
+              <p><span className="text-slate-300 font-medium">bloodhound.domain (each DC):</span> functional level, machine account quota, trusts and SID filtering, kerberoastable and AS-REP roastable accounts, users with unconstrained delegation, accounts without a required password, admins whose password never expires, SID history, descriptions that look like passwords, and computers with no address (often accounts added for RBCD).</p>
             </div>
             <p className="text-slate-400 text-sm">
               Local groups are matched by their well-known RID, so localized Windows (Administrateurs) works.
               Group memberships only appear when the collector gathered them (SharpHound with session or local group collection);
               an LDAP-only collection gives the domain facts and delegation, not who can log on where.
+              Reading local group members needs an account with admin rights on the target.
+              The nhi lines read only usernames and domains from nihil-history's current engagement, never secrets:
+              re-import after adding credentials to nhi.
             </p>
             <Code>{`rusthound-ce -d $DOMAIN -u "$USER@$DOMAIN" -p "$PASSWORD" -i $DC_IP -c All -z
 ndb import bloodhound *_rusthound-ce.zip
 ndb notes -t bloodhound -S unconstrained
 ndb notes -S "password in description"
-ndb notes -S "end of life"`}</Code>
+ndb notes -S "end of life"
+ndb notes -S "nhi credential"`}</Code>
+            <h3 className="text-base font-medium text-white mt-6">AD CS (Certipy)</h3>
+            <p className="text-slate-400 text-sm">
+              Certipy judges each template from the account that ran the query, so run it with the account you
+              are testing with. A CA is matched to a host by its DNS name, like BloodHound computers.
+            </p>
+            <Code>{`certipy find -u "$USER@$DOMAIN" -p "$PASSWORD" -dc-ip $DC_IP -json -output adcs
+ndb import certipy adcs_Certipy.json
+ndb notes -t certipy.template`}</Code>
           </section>
 
           <section id="query" className="space-y-4">
@@ -261,7 +274,7 @@ ndb host rm 10.0.0.9                                    # with its services and 
             <p className="text-slate-400 text-sm">
               Roles use the same upper-case, comma-separated form as nihil-history. Imports set
               <code>DC</code> (Kerberos or LDAP open, nxc, BloodHound), <code>MSSQL</code> (open SQL Server port, nxc)
-              and <code>ADCS</code> (BloodHound enterprise CA servers); <code>--role</code> adds your own.
+              and <code>ADCS</code> (BloodHound enterprise CA servers, Certipy CAs); <code>--role</code> adds your own.
             </p>
           </section>
 
@@ -357,7 +370,7 @@ ndb report -a             # include out-of-scope hosts`}</Code>
               <h3 className="text-base font-semibold text-white">Troubleshooting</h3>
               <ul className="list-disc list-inside text-sm text-slate-300 space-y-1">
                 <li><code>is not an nmap XML report</code>: import the <code>-oX</code> output, not the text or grepable one.</li>
-                <li>BloodHound computers skipped: import nmap or nxc results first, or make the DC resolve names (<code>ndb etchosts --apply</code>).</li>
+                <li>BloodHound computers without an address (listed in the DC's bloodhound.domain note): import nmap or nxc results first, or make the DC resolve names (<code>ndb etchosts --apply</code>).</li>
                 <li><code>ndb import nxc</code> finds nothing: check nxc&apos;s active workspace, or pass its directory: <code>ndb import nxc ~/.nxc/workspaces/acme</code>.</li>
                 <li>Wrong host name kept from an earlier scan: <code>ndb host add IP -n NAMES --replace</code>.</li>
                 <li>The TUI shows stale data after an import in another shell: press <code>r</code>.</li>
