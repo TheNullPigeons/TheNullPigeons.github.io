@@ -85,6 +85,12 @@ nihil stop my-pentest`}
               Without a command, <code>nihil exec my-pentest</code> opens your configured shell (zsh, bash, tmux or zellij),
               reattaching to the existing tmux or zellij session. <code>nihil exec</code> allocates a terminal for an interactive shell and automatically runs without one in scripts, CI, and headless agents. Quoted arguments and <code>bash -c</code> scripts are passed unchanged to the container.
             </Callout>
+            <Callout variant="note" title="Custom hostname">
+              A new container's hostname is its name. Use <code>nihil start my-pentest --hostname WS01</code> to
+              choose another one: up to 64 letters, digits, <code>-</code>, <code>_</code> or <code>.</code>.
+              On an existing container the option is ignored; change it with{' '}
+              <code>nihil upgrade my-pentest --hostname WS01</code>, which recreates the container. Later upgrades keep it.
+            </Callout>
             <Callout variant="note" title="Systemd as PID 1">
               Use <code>nihil start services-lab --image full --systemd</code> to create a container
               with systemd. Your configured shell opens normally; leaving it keeps the container running.
@@ -174,6 +180,7 @@ nihil upgrade --stopped
 nihil upgrade --stopped --pull
 nihil upgrade my-pentest --privileged --network host -W --start
 nihil upgrade my-pentest --systemd --start
+nihil upgrade my-pentest --hostname WS01
 nihil uninstall 2-10,12-14
 nihil uninstall full:dev-a1b2c3d4e5f6
 nihil uninstall --unused`}
