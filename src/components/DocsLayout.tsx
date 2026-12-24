@@ -38,6 +38,7 @@ const sections: SidebarSection[] = [
       { label: 'macOS', to: '/docs/installation/macos' },
       { label: 'Windows', to: '/docs/installation/windows' },
       { label: 'CLI Commands', to: '/docs/usage' },
+      { label: 'Terminal UI', to: '/docs/tui' },
       { label: 'Configuration', to: '/docs/configuration' },
       { label: 'Network & VPN', to: '/docs/network-vpn' },
       { label: 'Shell Completion', to: '/docs/completion' },

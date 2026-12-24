@@ -387,6 +387,7 @@ nihil image channel main`}
                     ['nihil upgrade', 'Recreate containers from the selected image/config; without a name, check several in a list (Space, v = range, / = search, a = all)'],
                     ['nihil info', 'Show image and container status; -c/--containers or -i/--images filters the output'],
                     ['nihil doctor', 'Run environment diagnostics'],
+                    ['nihil tui', 'Open the terminal interface (same as nht); see Terminal UI'],
                     ['nihil tools', 'List tools by image/category'],
                     ['nihil resources install', 'Clone the nihil-resources catalog'],
                     ['nihil resources update', 'Pull latest nihil-resources catalog'],

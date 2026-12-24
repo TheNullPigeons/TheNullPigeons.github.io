@@ -31,6 +31,9 @@ export const searchIndex: SearchEntry[] = [
 
   // CLI
   { page: 'CLI Commands', path: '/docs/usage', label: 'Complete reference for nihil CLI commands and workflows.' },
+  { page: 'Terminal UI', path: '/docs/tui', label: 'Manage containers and images from a terminal interface.', keywords: ['nht', 'nihil tui', 'tui', 'interface', 'dashboard', 'portainer'] },
+  { page: 'Terminal UI', path: '/docs/tui#container-page', label: 'Container page: logs, stats, hosts and VPN tabs', keywords: ['logs filter', 'etc hosts', 'wireguard', 'openvpn'] },
+  { page: 'Terminal UI', path: '/docs/tui#keys', label: 'Keyboard shortcuts', keywords: ['keys', 'shortcuts', 'theme', 'light theme', 'preset'] },
   { page: 'CLI Commands', path: '/docs/usage#workflow', label: 'Daily workflow', keywords: ['tmux', 'zellij', 'multiplexer', 'shell'] },
   { page: 'CLI Commands', path: '/docs/usage#images', label: 'Image lifecycle' },
   { page: 'CLI Commands', path: '/docs/usage#custom-images', label: 'Custom image sources' },

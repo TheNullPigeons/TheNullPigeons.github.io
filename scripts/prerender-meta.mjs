@@ -34,6 +34,7 @@ const ROUTES = [
   ['/docs/tools', { title: 'TheNullPigeons - Tools', description: 'Browse all offensive security tools included in nihil images by category and image variant.' }],
   ['/docs/resources', { title: 'TheNullPigeons - Resources', description: 'Versioned shared resource catalog for nihil. Scripts, payloads, binaries, and wordlists mounted in every container.' }],
   ['/docs/resources/catalog', { title: 'TheNullPigeons - Resource Catalog', description: 'Browse all nihil-resources entries: webshells, Windows binaries, Linux helpers, AD scripts, and wordlists.' }],
+  ['/docs/tui', { title: 'TheNullPigeons - Terminal UI', description: 'nht: manage nihil containers and images from a terminal interface, with logs, stats, VPN and hosts.' }],
   ['/docs/nihil-ntp', { title: 'TheNullPigeons - nihil-ntp', description: 'Synchronize container time with a domain controller for reliable Kerberos authentication.' }],
   ['/docs/contributing', { title: 'TheNullPigeons - Contributing', description: 'Report bugs, request tools, and contribute to the nihil ecosystem.' }],
   ['/docs/faq', { title: 'TheNullPigeons - FAQ', description: 'Answers to frequent questions about nihil setup and usage.' }],

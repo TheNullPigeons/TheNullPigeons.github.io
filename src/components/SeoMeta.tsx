@@ -18,6 +18,7 @@ const ROUTE_META: Array<{ match: (p: string) => boolean; meta: MetaConfig }> = [
   { match: (p) => p === '/docs/tools', meta: { title: 'TheNullPigeons - Tools', description: 'Browse all offensive security tools included in nihil images by category and image variant.' } },
   { match: (p) => p === '/docs/resources', meta: { title: 'TheNullPigeons - Resources', description: 'Versioned shared resource catalog for nihil. Scripts, payloads, binaries, and wordlists mounted in every container.' } },
   { match: (p) => p === '/docs/resources/catalog', meta: { title: 'TheNullPigeons - Resource Catalog', description: 'Browse all nihil-resources entries: webshells, Windows binaries, Linux helpers, AD scripts, and wordlists.' } },
+  { match: (p) => p === '/docs/tui', meta: { title: 'TheNullPigeons - Terminal UI', description: 'nht: manage nihil containers and images from a terminal interface, with logs, stats, VPN and hosts.' } },
   { match: (p) => p === '/docs/nihil-ntp', meta: { title: 'TheNullPigeons - nihil-ntp', description: 'Synchronize container time with a domain controller for reliable Kerberos authentication.' } },
   { match: (p) => p === '/docs/nihil-db', meta: { title: 'TheNullPigeons - nihil-db', description: 'Store hosts, services and notes from nmap, NetExec, BloodHound and more, per engagement workspace.' } },
   { match: (p) => p === '/docs/nihil-history', meta: { title: 'TheNullPigeons - nihil-history', description: 'Track credentials, hosts, and access links across engagements.' } },
