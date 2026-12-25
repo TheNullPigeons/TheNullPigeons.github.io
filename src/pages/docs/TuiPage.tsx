@@ -62,8 +62,9 @@ export const TuiPage: React.FC = () => {
           <section id="views" className="space-y-4">
             <h2 className="text-xl font-semibold text-white">Views</h2>
             <p className="text-slate-400 text-sm">
-              Switch views with <code>1</code>, <code>2</code> and <code>3</code>, or from the sidebar. The bar at the
-              top counts running and stopped containers and shows the actions still running with their duration.
+              Switch views with <code>1</code>, <code>2</code> and <code>3</code>, or go through the tabs with{' '}
+              <code>h</code> and <code>l</code>. The line at the top counts running and stopped containers and shows the
+              actions still running with their duration.
             </p>
             <ul className="list-disc list-inside text-slate-400 text-sm space-y-1">
               <li><strong className="text-slate-200">Dashboard</strong>: running containers, images on disk, pending updates and system details.</li>
@@ -92,13 +93,43 @@ export const TuiPage: React.FC = () => {
             </ul>
             <Shot
               src="/assets/docs/nht-container-page.png"
-              alt="nht container page for acme-ext: status header, action buttons, tabs and the Container, Network and Access cards."
-              caption="A container page, Overview tab."
+              alt="nht container page for acme-ext: status header, action buttons, tabs, the Container and Network cards, and the Activity panel with the output of two commands."
+              caption="A container page, with the output of two commands in the Activity panel."
             />
+          </section>
+
+          <section id="commands" className="space-y-4">
+            <h2 className="text-xl font-semibold text-white">Run a command</h2>
+            <p className="text-slate-400 text-sm">
+              Press <code>:</code> on a running container, type the command and press <code>Enter</code>. The output
+              shows in the Activity panel, on the container page as well as in the list.
+            </p>
+            <ul className="list-disc list-inside text-slate-400 text-sm space-y-1">
+              <li>The command goes through the container's zsh. Aliases, pipes, redirections and globs work as in its shell.</li>
+              <li>The container's prompt, the command and its output keep their colours, in the shades of the nht theme.</li>
+              <li>Each command starts afresh. To run one from another folder, type <code>cd /tmp && ls</code>.</li>
+              <li>Quote a target range such as <code>'10.0.0.[1-5]'</code>, or zsh reads it as a file pattern.</li>
+            </ul>
+            <Callout variant="warning" title="No keyboard input">
+              Nothing can be typed to a running command. Most programs that ask for a password or a key stop by
+              themselves, but an editor such as <code>vim</code> stays blocked and keeps nht from closing. Open a shell
+              with <code>e</code> for those.
+            </Callout>
           </section>
 
           <section id="keys" className="space-y-4">
             <h2 className="text-xl font-semibold text-white">Keys</h2>
+            <h3 className="text-sm font-semibold text-slate-200">Move around</h3>
+            <KeyTable
+              rows={[
+                ['j / k', 'Next / previous row, or scroll'],
+                ['g / G', 'Top / bottom'],
+                ['h / l', 'Previous / next view, or tab on a container page'],
+                ['1 / 2 / 3', 'Dashboard / Containers / Images'],
+                ['Tab', 'Move the focus'],
+                ['Esc', 'Go back, or drop the selection, the filter, then the marks'],
+              ]}
+            />
             <h3 className="text-sm font-semibold text-slate-200">Containers (list or container page)</h3>
             <KeyTable
               rows={[
@@ -108,11 +139,12 @@ export const TuiPage: React.FC = () => {
                 ['u / U', 'Upgrade from the local image / pull the latest image first'],
                 ['d / w', 'Remove (asks first, keeps the workspace) / remove and wipe the nihil workspace'],
                 ['n', 'New container: name, image, preset, network, VPN, multiplexer, browser UI, extra options'],
-                [':', 'Run one command in the container, output in Activity (no input)'],
+                [':', 'Run one command in the container, output in Activity'],
                 ['b / p', 'Open the browser UI and copy its password / show the password'],
                 ['o', 'Open the workspace folder in your file manager'],
-                ['Space', 'Mark containers, then s r u U d w act on all of them'],
-                ['/', 'Filter the list (Esc clears the filter, then the marks)'],
+                ['Space', 'Mark or unmark the container, or the range selected with v. Then s r u U d w act on all marked ones'],
+                ['v', 'Select a range with j and k, then mark it with Space or act on it directly'],
+                ['/', 'Filter the list'],
               ]}
             />
             <h3 className="text-sm font-semibold text-slate-200">Images and everywhere</h3>
@@ -137,12 +169,13 @@ export const TuiPage: React.FC = () => {
               <code>R</code>, only if <code>updates.auto_check</code> is on.
             </Callout>
             <Callout variant="note" title="Small terminals">
-              Below 110 columns the sidebar and the action buttons are hidden (the keys still work), the list drops
+              Below 110 columns the action buttons are hidden (the keys still work), the list drops
               the Network, Browser UI and Memory columns, and cards stack.
             </Callout>
-            <Callout variant="warning" title="Container output is shown as plain text">
+            <Callout variant="warning" title="Container output is filtered">
               Logs, hostnames and command output come from the container. nht strips terminal control sequences from
-              them, so a container cannot write to your clipboard or retitle your terminal through the interface.
+              them, so a container cannot write to your clipboard or retitle your terminal through the interface. Only
+              colours and text styles are kept, and only in the Activity panel.
             </Callout>
           </section>
         </div>
@@ -152,6 +185,7 @@ export const TuiPage: React.FC = () => {
             { id: 'tldr', label: 'TL;DR' },
             { id: 'views', label: 'Views' },
             { id: 'container-page', label: 'Container page' },
+            { id: 'commands', label: 'Run a command' },
             { id: 'keys', label: 'Keys' },
             { id: 'notes', label: 'Good to know' },
           ]}
